@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176f65">
+  <meta name="description" content="Bambi in Thailand. Your personal companion for 19 beautiful days in Krabi and Koh Lanta.">
+
+  <title>Bambi in Thailand 🌺</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+
+<body>
+
+  <!-- FLOATING FLOWERS -->
+  <div class="ambient" aria-hidden="true">
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <a href="#home" class="brand">
+      🌺 Bambi <span>in Thailand</span>
+    </a>
+
+    <div class="header-right">
+      <span class="live-dot"></span>
+      <span id="clock">Thailand Time</span>
+    </div>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="hero-glow"></div>
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          ✧ A JOURNEY MADE JUST FOR YOU ✧
+        </div>
+
+        <div class="eyebrow">
+          19 BEAUTIFUL DAYS · DECEMBER 13–31, 2026
+        </div>
+
+        <h1>
+          Go where your<br>
+          heart <em>blooms.</em>
+        </h1>
+
+        <p>
+          From the magic of Krabi to the golden sunsets
+          of Koh Lanta. This little corner of Thailand
+          is yours to discover, Bambi.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#explore" class="btn btn-light">
+            Explore Your Adventure ↗
+          </a>
+
+          <a href="#safe" class="btn btn-outline">
+            Your Safe Space ♡
+          </a>
+        </div>
+
+        <div class="trip-progress">
+          <div class="progress-top">
+            <span id="tripStatus">Your adventure awaits 🌺</span>
+            <span id="tripDay">19 Days</span>
+          </div>
+
+          <div class="progress-track">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-decoration" aria-hidden="true">
+        ✿
+      </div>
+
+      <div class="hero-bottom">
+        <span>🇹🇭 THAILAND</span>
+        <span>KRABI → KOH LANTA</span>
+        <span>✧ MADE WITH LOVE</span>
+      </div>
+
+    </section>
+
+    <!-- ANIMATED MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-content">
+        ✦ EXPLORE WILDLY &nbsp; ✿ TRAVEL GENTLY &nbsp;
+        ✦ COLLECT MOMENTS &nbsp; ✿ STAY CURIOUS &nbsp;
+        ✦ EXPLORE WILDLY &nbsp; ✿ TRAVEL GENTLY &nbsp;
+        ✦ COLLECT MOMENTS &nbsp; ✿ STAY CURIOUS &nbsp;
+      </div>
+    </div>
+
+    <!-- ESSENTIALS -->
+    <section class="panel reveal" id="essentials">
+
+      <div class="section-heading">
+        <span class="section-kicker">RIGHT WHEN YOU NEED IT</span>
+        <h2>Your Travel Essentials</h2>
+        <p>Everything you need, right at your fingertips.</p>
+      </div>
+
+      <div class="quick-grid">
+
+        <button class="quick-card" data-action="home">
+          <span class="quick-icon">🏡</span>
+          <strong>Take Me Home</strong>
+          <small>Directions to your stay</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="quick-card" data-action="share">
+          <span class="quick-icon">📍</span>
+          <strong>Share My Spot</strong>
+          <small>Send your current location</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="quick-card" data-action="live">
+          <span class="quick-icon">💚</span>
+          <strong>Live Sharing</strong>
+          <small>Open Google Maps sharing</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="quick-card" data-action="hospital">
+          <span class="quick-icon">🏥</span>
+          <strong>Find a Hospital</strong>
+          <small>Nearby medical help</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="quick-card" data-action="food">
+          <span class="quick-icon">🍜</span>
+          <strong>Find Food</strong>
+          <small>Restaurants around you</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="quick-card" data-action="translate">
+          <span class="quick-icon">🗣️</span>
+          <strong>Speak Thai</strong>
+          <small>Helpful travel phrases</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="quick-card" data-action="transport">
+          <span class="quick-icon">🚕</span>
+          <strong>Transportation</strong>
+          <small>Find rides and routes</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+        <button class="quick-card" data-action="atm">
+          <span class="quick-icon">💳</span>
+          <strong>Find an ATM</strong>
+          <small>Nearby cash machines</small>
+          <span class="card-arrow">↗</span>
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- TRAVEL SETUP -->
+    <section class="panel reveal" id="settings">
+
+      <div class="section-heading">
+        <span class="section-kicker">MAKE IT YOURS</span>
+        <h2>Your Travel Setup</h2>
+        <p>Save your important details before exploring.</p>
+      </div>
+
+      <div class="form-grid">
+
+        <label>
+          Where are you exploring?
+          <select id="city">
+            <option value="Krabi">Krabi</option>
+            <option value="Koh Lanta">Koh Lanta</option>
+          </select>
+        </label>
+
+        <label>
+          Your favorite maps app
+          <select id="maps">
+            <option value="google">Google Maps</option>
+            <option value="apple">Apple Maps</option>
+          </select>
+        </label>
+
+        <label class="full-width">
+          Your hotel name or address
+          <input
+            type="text"
+            id="hotel"
+            placeholder="Enter your hotel or accommodation"
+            autocomplete="street-address"
+          >
+     
