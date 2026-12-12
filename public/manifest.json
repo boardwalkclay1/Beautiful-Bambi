@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Bambi in Thailand",
+  "short_name": "Bambi",
+  "description": "Bambi's personal 19-day Thailand travel companion for Krabi and Koh Lanta.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fffaf3",
+  "theme_color": "#176f65",
+  "lang": "en",
+  "categories": [
+    "travel",
+    "lifestyle",
+    "navigation"
+  ]
+}
