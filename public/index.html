@@ -1,78 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
+ 
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
   <meta name="theme-color" content="#176f65">
-
+ 
   <meta
     name="description"
-    content="Bambi in Thailand. Your personal travel companion for 19 beautiful days exploring Krabi and Koh Lanta."
+    content="Bambi in Thailand. A personalized 19-day travel companion for Krabi and Koh Lanta, featuring safety tools, navigation, Thai language lessons, a searchable dictionary, pronunciation practice, and an adventure journal."
   >
-
+ 
   <meta name="application-name" content="Bambi in Thailand">
-
   <meta name="apple-mobile-web-app-capable" content="yes">
-
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="default"
-  >
-
-  <meta
-    name="apple-mobile-web-app-title"
-    content="Bambi"
-  >
-
+  <meta name="apple-mobile-web-app-title" content="Bambi">
+ 
   <title>Bambi in Thailand 🌺</title>
-
+ 
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+ 
   <!-- FONTS -->
-
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  >
-
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  >
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ 
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
     rel="stylesheet"
   >
-
-  <!-- PWA -->
-
-  <link rel="manifest" href="/manifest.json">
-
+ 
   <!-- STYLES -->
-
   <link rel="stylesheet" href="/css/style.css">
-
+ 
   <!-- MAIN APPLICATION -->
-
-  <script
-    type="module"
-    src="/js/app.js"
-  ></script>
-
+  <script type="module" src="/js/app.js"></script>
+ 
 </head>
-
+ 
 <body>
-
-  <!-- ========================================
-       FLOATING TROPICAL FLOWERS
-  ======================================== -->
-
+ 
+  <!-- ANIMATED BACKGROUND -->
   <div class="ambient" aria-hidden="true">
     <span>✿</span>
     <span>❀</span>
@@ -81,1137 +49,188 @@
     <span>✿</span>
     <span>❀</span>
   </div>
-
-
-  <!-- ========================================
-       HEADER
-  ======================================== -->
-
-  <header class="topbar">
-
+ 
+  <!-- HEADER -->
+  <header class="topbar" id="appHeader">
+ 
     <a href="#home" class="brand">
-      🌺 Bambi
-      <span>in Thailand</span>
+      🌺 Bambi <span>in Thailand</span>
     </a>
-
+ 
     <div class="header-right">
-
       <span class="live-dot"></span>
-
-      <span id="clock">
-        Thailand Time
-      </span>
-
+      <span id="clock">Thailand Time</span>
     </div>
-
+ 
   </header>
-
-
+ 
+  <!-- MAIN APP -->
   <main id="home">
-
-
-    <!-- ========================================
-         HERO
-    ======================================== -->
-
-    <section class="hero">
-
+ 
+    <!-- HERO -->
+    <section class="hero" id="hero">
+ 
       <div class="hero-glow"></div>
-
+ 
       <div class="hero-content">
-
+ 
         <div class="hero-badge">
           ✧ A JOURNEY MADE JUST FOR YOU ✧
         </div>
-
+ 
         <div class="eyebrow">
           19 BEAUTIFUL DAYS · DECEMBER 13–31, 2026
         </div>
-
+ 
         <h1>
           Go where your<br>
           heart <em>blooms.</em>
         </h1>
-
+ 
         <p>
-          From the magic of Krabi to the golden
-          sunsets of Koh Lanta.
-
-          This little corner of Thailand is yours
-          to discover, Bambi.
+          From the magic of Krabi to the golden sunsets
+          of Koh Lanta. This little corner of Thailand
+          is yours to discover, Bambi.
         </p>
-
+ 
         <div class="hero-actions">
-
-          <a
-            href="#explore"
-            class="btn btn-light"
-          >
+ 
+          <a href="#explore" class="btn btn-light">
             Explore Your Adventure ↗
           </a>
-
-          <a
-            href="#safe"
-            class="btn btn-outline"
-          >
+ 
+          <a href="#safe" class="btn btn-outline">
             Your Safe Space ♡
           </a>
-
+ 
         </div>
-
-
-        <!-- TRIP PROGRESS -->
-
+ 
         <div class="trip-progress">
-
+ 
           <div class="progress-top">
-
-            <span id="tripStatus">
-              Your adventure awaits 🌺
-            </span>
-
-            <span id="tripDay">
-              19 Days
-            </span>
-
+            <span id="tripStatus">Your adventure awaits 🌺</span>
+            <span id="tripDay">19 Days</span>
           </div>
-
+ 
           <div class="progress-track">
             <div id="progressFill"></div>
           </div>
-
+ 
         </div>
-
+ 
       </div>
-
-
-      <div
-        class="hero-decoration"
-        aria-hidden="true"
-      >
+ 
+      <div class="hero-decoration" aria-hidden="true">
         ✿
       </div>
-
-
+ 
       <div class="hero-bottom">
-
         <span>🇹🇭 THAILAND</span>
-
         <span>KRABI → KOH LANTA</span>
-
         <span>✧ MADE WITH LOVE</span>
-
       </div>
-
+ 
     </section>
-
-
-    <!-- ========================================
-         ANIMATED MARQUEE
-    ======================================== -->
-
-    <div class="marquee" aria-hidden="true">
-
-      <div class="marquee-content">
-
-        ✦ EXPLORE WILDLY &nbsp;
-        ✿ TRAVEL GENTLY &nbsp;
-        ✦ COLLECT MOMENTS &nbsp;
-        ✿ STAY CURIOUS &nbsp;
-
-        ✦ EXPLORE WILDLY &nbsp;
-        ✿ TRAVEL GENTLY &nbsp;
-        ✦ COLLECT MOMENTS &nbsp;
-        ✿ STAY CURIOUS &nbsp;
-
-      </div>
-
-    </div>
-
-
-    <!-- ========================================
-         TRAVEL ESSENTIALS
-    ======================================== -->
-
+ 
+    <!-- JS-POPULATED FEATURES -->
+ 
     <section
-      class="panel reveal"
       id="essentials"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          RIGHT WHEN YOU NEED IT
-        </span>
-
-        <h2>Your Travel Essentials</h2>
-
-        <p>
-          Everything you need, right at your fingertips.
-        </p>
-
-      </div>
-
-
-      <div class="quick-grid">
-
-
-        <button
-          type="button"
-          class="quick-card"
-          data-action="home"
-        >
-
-          <span class="quick-icon">🏡</span>
-
-          <strong>Take Me Home</strong>
-
-          <small>Directions to your stay</small>
-
-          <span class="card-arrow">↗</span>
-
-        </button>
-
-
-        <button
-          type="button"
-          class="quick-card"
-          data-action="share"
-        >
-
-          <span class="quick-icon">📍</span>
-
-          <strong>Share My Spot</strong>
-
-          <small>Send your current location</small>
-
-          <span class="card-arrow">↗</span>
-
-        </button>
-
-
-        <button
-          type="button"
-          class="quick-card"
-          data-action="live"
-        >
-
-          <span class="quick-icon">💚</span>
-
-          <strong>Live Location</strong>
-
-          <small>Open Google Maps sharing</small>
-
-          <span class="card-arrow">↗</span>
-
-        </button>
-
-
-        <button
-          type="button"
-          class="quick-card"
-          data-action="hospital"
-        >
-
-          <span class="quick-icon">🏥</span>
-
-          <strong>Find Hospital</strong>
-
-          <small>Nearby medical assistance</small>
-
-          <span class="card-arrow">↗</span>
-
-        </button>
-
-
-        <button
-          type="button"
-          class="quick-card"
-          data-action="food"
-        >
-
-          <span class="quick-icon">🍜</span>
-
-          <strong>Find Food</strong>
-
-          <small>Restaurants and local food</small>
-
-          <span class="card-arrow">↗</span>
-
-        </button>
-
-
-        <button
-          type="button"
-          class="quick-card"
-          data-action="translate"
-        >
-
-          <span class="quick-icon">🗣️</span>
-
-          <strong>Speak Thai</strong>
-
-          <small>Learn useful Thai phrases</small>
-
-          <span class="card-arrow">↗</span>
-
-        </button>
-
-
-        <button
-          type="button"
-          class="quick-card"
-          data-action="transport"
-        >
-
-          <span class="quick-icon">🚕</span>
-
-          <strong>Transportation</strong>
-
-          <small>Find rides and routes</small>
-
-          <span class="card-arrow">↗</span>
-
-        </button>
-
-
-        <button
-          type="button"
-          class="quick-card"
-          data-action="atm"
-        >
-
-          <span class="quick-icon">💳</span>
-
-          <strong>Find an ATM</strong>
-
-          <small>Nearby cash machines</small>
-
-          <span class="card-arrow">↗</span>
-
-        </button>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================================
-         TRAVEL SETTINGS
-    ======================================== -->
-
-    <section
       class="panel reveal"
+      aria-label="Travel Essentials"
+    ></section>
+ 
+    <section
       id="settings"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          MAKE IT YOURS
-        </span>
-
-        <h2>Your Travel Setup</h2>
-
-        <p>
-          Save your important travel details.
-        </p>
-
-      </div>
-
-
-      <div class="form-grid">
-
-
-        <label>
-
-          Where are you exploring?
-
-          <select id="city">
-
-            <option value="Krabi">
-              Krabi
-            </option>
-
-            <option value="Koh Lanta">
-              Koh Lanta
-            </option>
-
-          </select>
-
-        </label>
-
-
-        <label>
-
-          Preferred Maps App
-
-          <select id="maps">
-
-            <option value="google">
-              Google Maps
-            </option>
-
-            <option value="apple">
-              Apple Maps
-            </option>
-
-          </select>
-
-        </label>
-
-
-        <label class="full-width">
-
-          Hotel or Accommodation Address
-
-          <input
-            type="text"
-            id="hotel"
-            placeholder="Enter your hotel name or address"
-            autocomplete="street-address"
-          >
-
-        </label>
-
-
-        <label class="full-width">
-
-          Trusted Contact Phone Number
-
-          <input
-            type="tel"
-            id="contact"
-            placeholder="Include country code"
-          >
-
-        </label>
-
-
-      </div>
-
-
-      <div class="button-row">
-
-        <button
-          type="button"
-          class="btn btn-primary"
-          id="saveSettings"
-        >
-          Save My Details ♡
-        </button>
-
-      </div>
-
-
-      <p
-        id="saveStatus"
-        class="status-text"
-        role="status"
-      ></p>
-
-
-      <p class="hint">
-        Your information is saved in this browser
-        on this device. Location sharing is optional.
-      </p>
-
-    </section>
-
-
-    <!-- ========================================
-         SUNSET POSTCARD
-    ======================================== -->
-
-    <section class="postcard reveal">
-
-      <div class="postcard-text">
-
-        <span class="section-kicker">
-          TWO PLACES. A THOUSAND MEMORIES.
-        </span>
-
-        <h2>
-          Saltwater days &amp;<br>
-          golden-hour skies.
-        </h2>
-
-        <p>
-          Discover a little more magic every day,
-          one beautiful stop at a time.
-        </p>
-
-      </div>
-
-
-      <div
-        class="sunset-art"
-        aria-hidden="true"
-      >
-
-        <div class="sun"></div>
-
-        <div class="wave wave-one"></div>
-
-        <div class="wave wave-two"></div>
-
-        <div class="wave wave-three"></div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================================
-         EXPLORE THAILAND
-    ======================================== -->
-
-    <section
       class="panel reveal"
+      aria-label="Travel Settings"
+    ></section>
+ 
+    <section
       id="explore"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          DISCOVER SOMETHING BEAUTIFUL
-        </span>
-
-        <h2>Explore Thailand</h2>
-
-        <p>
-          Beautiful places, unforgettable experiences,
-          and new adventures waiting for you.
-        </p>
-
-      </div>
-
-
-      <div class="destination-switch">
-
-        <button
-          type="button"
-          class="selected"
-          data-city="Krabi"
-        >
-          🌴 Krabi
-        </button>
-
-        <button
-          type="button"
-          data-city="Koh Lanta"
-        >
-          🏝️ Koh Lanta
-        </button>
-
-      </div>
-
-
-      <!-- GENERATED BY destinations.js -->
-
-      <div
-        class="places-grid"
-        id="places"
-      ></div>
-
-
-      <div class="button-row">
-
-        <button
-          type="button"
-          class="btn btn-secondary"
-          id="transfer"
-        >
-          Krabi → Koh Lanta Directions ↗
-        </button>
-
-      </div>
-
-
-      <p class="hint">
-        Attractions open in your selected maps app.
-        Check current routes and travel times there.
-      </p>
-
-    </section>
-
-
-    <!-- ========================================
-         SAFETY SECTION
-    ======================================== -->
-
+      class="panel reveal"
+      aria-label="Explore Thailand"
+    ></section>
+ 
     <section
-      class="panel safe-panel reveal"
       id="safe"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          PEACE OF MIND, WHEREVER YOU GO
-        </span>
-
-        <h2>Bambi's Safe Space ♡</h2>
-
-        <p>
-          Important information and assistance
-          whenever you need it.
-        </p>
-
-      </div>
-
-
-      <div class="safety-banner">
-
-        <span>🛡️</span>
-
-        <div>
-
-          <strong>Your safety matters.</strong>
-
-          <p>
-            Keep your hotel information saved,
-            your phone charged, and someone you
-            trust informed when you choose.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <h3>Emergency Numbers</h3>
-
-
-      <div class="emergency-grid">
-
-
-        <a
-          href="tel:1155"
-          class="emergency-card"
-        >
-
-          <span>👮</span>
-
-          <small>Tourist Police</small>
-
-          <strong>1155</strong>
-
-        </a>
-
-
-        <a
-          href="tel:191"
-          class="emergency-card"
-        >
-
-          <span>🚓</span>
-
-          <small>Police</small>
-
-          <strong>191</strong>
-
-        </a>
-
-
-        <a
-          href="tel:1669"
-          class="emergency-card"
-        >
-
-          <span>🚑</span>
-
-          <small>Ambulance</small>
-
-          <strong>1669</strong>
-
-        </a>
-
-
-        <a
-          href="tel:199"
-          class="emergency-card"
-        >
-
-          <span>🚒</span>
-
-          <small>Fire</small>
-
-          <strong>199</strong>
-
-        </a>
-
-
-      </div>
-
-
-      <div class="button-row">
-
-        <button
-          type="button"
-          class="btn btn-primary"
-          data-action="contact"
-        >
-          📞 Call Trusted Contact
-        </button>
-
-
-        <button
-          type="button"
-          class="btn btn-secondary"
-          data-action="police"
-        >
-          Find Nearby Police
-        </button>
-
-
-        <button
-          type="button"
-          class="btn btn-secondary"
-          data-action="share"
-        >
-          📍 Share My Location
-        </button>
-
-      </div>
-
-
-      <p class="hint">
-        Emergency calling requires phone service.
-        This application does not dispatch emergency
-        responders or continuously monitor your location.
-      </p>
-
-
-      <h3>Helpful Safety Reminders</h3>
-
-
-      <div class="safety-tips">
-
-
-        <details>
-
-          <summary>
-            🏨 Save Your Hotel Information
-          </summary>
-
-          <p>
-            Keep your accommodation address saved
-            so you can quickly navigate back.
-          </p>
-
-        </details>
-
-
-        <details>
-
-          <summary>
-            🚕 Traveling Somewhere New
-          </summary>
-
-          <p>
-            Check your destination before leaving,
-            confirm transportation arrangements,
-            and share your journey with someone
-            you trust if you choose.
-          </p>
-
-        </details>
-
-
-        <details>
-
-          <summary>
-            🌊 Beaches and Boat Excursions
-          </summary>
-
-          <p>
-            Check local sea conditions, follow
-            safety instructions, and use appropriate
-            safety equipment.
-          </p>
-
-        </details>
-
-
-        <details>
-
-          <summary>
-            📱 Phone or Internet Problems
-          </summary>
-
-          <p>
-            Keep emergency numbers and your hotel
-            address available offline. Ask hotel
-            staff for assistance when necessary.
-          </p>
-
-        </details>
-
-
-        <details>
-
-          <summary>
-            🩺 Medical Assistance
-          </summary>
-
-          <p>
-            For medical emergencies, contact local
-            emergency services. Use the hospital
-            search for nearby facilities.
-          </p>
-
-        </details>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================================
-         THAI LANGUAGE ACADEMY
-    ======================================== -->
-
+      class="panel safe-panel reveal"
+      aria-label="Bambi's Safe Space"
+    ></section>
+ 
+    <!-- THAI LANGUAGE ACADEMY -->
+ 
     <section
-      class="panel reveal"
       id="phrases"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          YOUR POCKET LANGUAGE COMPANION
-        </span>
-
-        <h2>Bambi's Thai Language Academy 🌸</h2>
-
-        <p>
-          Learn useful Thai expressions, practice
-          pronunciation, and discover new words.
-        </p>
-
-      </div>
-
-
-      <div class="language-welcome">
-
-        <h3>Start Speaking Thai</h3>
-
-        <p>
-          A little Thai can make your adventure
-          even more memorable.
-        </p>
-
-      </div>
-
-
-      <!-- GENERATED BY phrases.js -->
-
-      <div
-        class="phrase-grid"
-        id="phraseList"
-      ></div>
-
-
-      <div class="button-row">
-
-        <button
-          type="button"
-          class="btn btn-secondary"
-          id="openTranslate"
-        >
-          🗣️ Open Thai Translator ↗
-        </button>
-
-      </div>
-
-
-      <p class="hint">
-        Thai pronunciation and learning features
-        will expand as we connect the complete
-        language academy.
-      </p>
-
-    </section>
-
-
-    <!-- ========================================
-         CURRENCY CONVERTER
-    ======================================== -->
-
-    <section
       class="panel reveal"
+      aria-label="Thai Phrases"
+    ></section>
+ 
+    <section
+      id="dictionary"
+      class="panel reveal"
+      aria-label="Thai Dictionary"
+    ></section>
+ 
+    <section
+      id="alphabet"
+      class="panel reveal"
+      aria-label="Thai Alphabet"
+    ></section>
+ 
+    <section
+      id="lessons"
+      class="panel reveal"
+      aria-label="Thai Language Lessons"
+    ></section>
+ 
+    <section
+      id="practice"
+      class="panel reveal"
+      aria-label="Thai Pronunciation Practice"
+    ></section>
+ 
+    <!-- ADDITIONAL FEATURES -->
+ 
+    <section
       id="money"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          LITTLE THINGS MADE EASY
-        </span>
-
-        <h2>Baht in a Blink 💰</h2>
-
-        <p>
-          Understand prices while exploring Thailand.
-        </p>
-
-      </div>
-
-
-      <div class="form-grid">
-
-
-        <label>
-
-          Thai Baht (THB)
-
-          <input
-            type="number"
-            id="baht"
-            min="0"
-            step="0.01"
-            value="1000"
-          >
-
-        </label>
-
-
-        <label>
-
-          Baht per 1 USD
-
-          <input
-            type="number"
-            id="rate"
-            min="0.01"
-            step="0.01"
-            placeholder="Enter current exchange rate"
-          >
-
-        </label>
-
-
-      </div>
-
-
-      <div
-        class="currency-result"
-        id="converted"
-        aria-live="polite"
-      >
-        Enter an exchange rate to convert.
-      </div>
-
-
-      <p class="hint">
-        Enter a recently checked exchange rate.
-        This calculator does not retrieve live rates.
-      </p>
-
-    </section>
-
-
-    <!-- ========================================
-         ADVENTURE JOURNAL
-    ======================================== -->
-
-    <section
       class="panel reveal"
+      aria-label="Currency Converter"
+    ></section>
+ 
+    <section
       id="journal"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-kicker">
-          KEEP THE MOMENTS
-        </span>
-
-        <h2>19 Little Memories 📖</h2>
-
-        <p>
-          Some moments deserve to be remembered forever.
-        </p>
-
-      </div>
-
-
-      <label>
-
-        Choose Your Adventure Day
-
-        <select id="day"></select>
-
-      </label>
-
-
-      <label>
-
-        What Made Today Special?
-
-        <textarea
-          id="entry"
-          rows="5"
-          placeholder="A sunset, a smile, a place you'll never forget..."
-        ></textarea>
-
-      </label>
-
-
-      <div class="button-row">
-
-
-        <button
-          type="button"
-          class="btn btn-primary"
-          id="saveEntry"
-        >
-          Save My Memory ♡
-        </button>
-
-
-        <button
-          type="button"
-          class="btn btn-secondary"
-          id="exportJournal"
-        >
-          Export Journal
-        </button>
-
-
-      </div>
-
-
-      <p
-        id="journalStatus"
-        class="status-text"
-        role="status"
-      ></p>
-
-    </section>
-
-
-    <!-- ========================================
-         PERSONAL MESSAGE
-    ======================================== -->
-
-    <section class="love-note reveal">
-
-      <div class="love-flower">
-        ✿
-      </div>
-
-      <span class="section-kicker">
-        SOMETHING JUST FOR YOU
-      </span>
-
-      <h2>A Little Note from Clay</h2>
-
-
-      <blockquote>
-        I hope this adventure brings you beautiful
-        memories, unexpected joy, and a thousand
-        reasons to smile.
-
-        Enjoy every moment, Bambi.
-      </blockquote>
-
-
-      <div class="note-signature">
-        Made just for you ♡
-      </div>
-
-    </section>
-
-
+      class="panel reveal"
+      aria-label="Adventure Journal"
+    ></section>
+ 
+    <section
+      id="love-note"
+      class="love-note reveal"
+      aria-label="Personal Message"
+    ></section>
+ 
   </main>
-
-
-  <!-- ========================================
-       MOBILE NAVIGATION
-  ======================================== -->
-
+ 
+  <!-- JS-POPULATED NAVIGATION -->
   <nav
+    id="bottomNav"
     class="bottom-nav"
-    aria-label="Quick Navigation"
-  >
-
-
-    <a href="#home">
-
-      <span>⌂</span>
-
-      <small>Home</small>
-
-    </a>
-
-
-    <a href="#explore">
-
-      <span>✧</span>
-
-      <small>Explore</small>
-
-    </a>
-
-
-    <a href="#safe">
-
-      <span>♡</span>
-
-      <small>Safety</small>
-
-    </a>
-
-
-    <a href="#phrases">
-
-      <span>🗣</span>
-
-      <small>Thai</small>
-
-    </a>
-
-
-    <a href="#journal">
-
-      <span>✎</span>
-
-      <small>Journal</small>
-
-    </a>
-
-
-  </nav>
-
-
-  <!-- ========================================
-       FOOTER
-  ======================================== -->
-
+    aria-label="Main Navigation"
+  ></nav>
+ 
+  <!-- FOOTER -->
   <footer>
-
     <p>🌺 Bambi in Thailand</p>
-
-    <small>
-      Made with care, just for you.
-    </small>
-
+    <small>Made with care, just for you.</small>
   </footer>
-
-
-  <!-- ========================================
-       NOTIFICATIONS
-  ======================================== -->
-
+ 
+  <!-- NOTIFICATIONS -->
   <div
     id="toast"
     role="status"
     aria-live="polite"
   ></div>
-
-
+ 
 </body>
 </html>
