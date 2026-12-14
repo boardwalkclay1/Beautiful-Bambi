@@ -1,0 +1,530 @@
+{
+  "title": "Bambi's Thai Language Academy",
+  "version": "1.0",
+  "language": "th-TH",
+  "lessons": [
+    {
+      "id": "lesson-1",
+      "title": "Hello, Thailand!",
+      "subtitle": "Greetings and politeness",
+      "category": "greetings",
+      "level": "beginner",
+      "difficulty": 1,
+      "durationMinutes": 10,
+      "icon": "🌺",
+      "description": "Learn how to greet people, say thank you, apologize, and introduce yourself politely.",
+      "objectives": [
+        "Greet someone in Thai",
+        "Say thank you politely",
+        "Recognize common greetings",
+        "Practice everyday polite expressions"
+      ],
+      "phraseIds": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010"
+      ],
+      "instructions": [
+        "Listen to each phrase.",
+        "Repeat the pronunciation slowly.",
+        "Read the Thai writing.",
+        "Practice without looking at the English.",
+        "Mark phrases you remember."
+      ],
+      "tip": "Thai polite endings change depending on the speaker and whether the sentence is a statement or question.",
+      "practice": {
+        "type": "flashcards",
+        "repeatEach": 3,
+        "shuffle": true
+      },
+      "completion": {
+        "minimumPracticed": 8,
+        "minimumLearned": 6
+      }
+    },
+    {
+      "id": "lesson-2",
+      "title": "Everyday Thai",
+      "subtitle": "The words you'll use constantly",
+      "category": "basics",
+      "level": "beginner",
+      "difficulty": 1,
+      "durationMinutes": 10,
+      "icon": "💬",
+      "description": "Learn useful expressions for understanding people and asking simple questions.",
+      "objectives": [
+        "Say yes and no",
+        "Explain when you don't understand",
+        "Ask someone to speak slowly",
+        "Ask whether someone speaks English"
+      ],
+      "phraseIds": [
+        "p011",
+        "p012",
+        "p013",
+        "p014",
+        "p015"
+      ],
+      "instructions": [
+        "Study the English meaning.",
+        "Listen to the Thai pronunciation.",
+        "Repeat each phrase.",
+        "Practice recognizing the Thai text."
+      ],
+      "tip": "Don't worry about speaking perfectly. Practice listening carefully to the sounds.",
+      "practice": {
+        "type": "flashcards",
+        "repeatEach": 3,
+        "shuffle": true
+      },
+      "completion": {
+        "minimumPracticed": 5,
+        "minimumLearned": 4
+      }
+    },
+    {
+      "id": "lesson-3",
+      "title": "Making Friends",
+      "subtitle": "Introduce yourself and connect",
+      "category": "social",
+      "level": "beginner",
+      "difficulty": 1,
+      "durationMinutes": 12,
+      "icon": "💕",
+      "description": "Practice introducing yourself and having friendly conversations.",
+      "objectives": [
+        "Introduce yourself as Bambi",
+        "Ask someone's name",
+        "Ask where someone is from",
+        "Express happiness and appreciation"
+      ],
+      "phraseIds": [
+        "p121",
+        "p122",
+        "p123",
+        "p124",
+        "p125",
+        "p126",
+        "p127",
+        "p128",
+        "p129",
+        "p130"
+      ],
+      "instructions": [
+        "Listen to each expression.",
+        "Practice introducing yourself.",
+        "Study the responses.",
+        "Try a short imaginary conversation."
+      ],
+      "tip": "Friendly greetings and a smile can help make conversations more comfortable.",
+      "practice": {
+        "type": "conversation",
+        "repeatEach": 2,
+        "shuffle": false
+      },
+      "completion": {
+        "minimumPracticed": 8,
+        "minimumLearned": 6
+      }
+    },
+    {
+      "id": "lesson-4",
+      "title": "Ordering Delicious Food",
+      "subtitle": "Restaurants and street food",
+      "category": "food",
+      "level": "beginner",
+      "difficulty": 1,
+      "durationMinutes": 15,
+      "icon": "🍜",
+      "description": "Learn how to order meals, ask about food, and communicate preferences.",
+      "objectives": [
+        "Ask for a menu",
+        "Order food",
+        "Request less spice",
+        "Ask for water",
+        "Request the bill"
+      ],
+      "phraseIds": [
+        "p031",
+        "p032",
+        "p033",
+        "p034",
+        "p035",
+        "p036",
+        "p037",
+        "p038",
+        "p039",
+        "p040",
+        "p041",
+        "p042",
+        "p043",
+        "p044",
+        "p045"
+      ],
+      "instructions": [
+        "Learn the essential food phrases.",
+        "Practice ordering a meal.",
+        "Practice requesting water.",
+        "Learn how to ask for the bill."
+      ],
+      "tip": "If you have a serious food allergy, use a professionally translated allergy card and confirm ingredients directly.",
+      "practice": {
+        "type": "conversation",
+        "repeatEach": 2,
+        "shuffle": false
+      },
+      "completion": {
+        "minimumPracticed": 12,
+        "minimumLearned": 9
+      }
+    },
+    {
+      "id": "lesson-5",
+      "title": "Getting Around Thailand",
+      "subtitle": "Taxis, ferries, and directions",
+      "category": "transportation",
+      "level": "traveler",
+      "difficulty": 2,
+      "durationMinutes": 15,
+      "icon": "🚕",
+      "description": "Learn transportation phrases for traveling between Krabi and Koh Lanta.",
+      "objectives": [
+        "Ask about transportation prices",
+        "Give simple directions",
+        "Ask about travel time",
+        "Find ferry transportation",
+        "Ask where to buy tickets"
+      ],
+      "phraseIds": [
+        "p046",
+        "p047",
+        "p048",
+        "p049",
+        "p050",
+        "p051",
+        "p052",
+        "p053",
+        "p054",
+        "p055",
+        "p056",
+        "p057",
+        "p058",
+        "p059",
+        "p060"
+      ],
+      "instructions": [
+        "Study transportation vocabulary.",
+        "Practice asking about fares.",
+        "Practice giving directions.",
+        "Learn ferry-related phrases."
+      ],
+      "tip": "Keep your destination address saved in Thai so you can show it to a driver.",
+      "practice": {
+        "type": "flashcards",
+        "repeatEach": 3,
+        "shuffle": true
+      },
+      "completion": {
+        "minimumPracticed": 12,
+        "minimumLearned": 9
+      }
+    },
+    {
+      "id": "lesson-6",
+      "title": "Your Home Away From Home",
+      "subtitle": "Hotels and accommodations",
+      "category": "hotel",
+      "level": "traveler",
+      "difficulty": 2,
+      "durationMinutes": 12,
+      "icon": "🏨",
+      "description": "Practice checking into hotels, asking questions, and requesting assistance.",
+      "objectives": [
+        "Explain that you have a reservation",
+        "Check in and check out",
+        "Ask about Wi-Fi",
+        "Request housekeeping assistance",
+        "Ask about hotel facilities"
+      ],
+      "phraseIds": [
+        "p061",
+        "p062",
+        "p063",
+        "p064",
+        "p065",
+        "p066",
+        "p067",
+        "p068",
+        "p069",
+        "p070",
+        "p071",
+        "p072",
+        "p073",
+        "p074",
+        "p075"
+      ],
+      "instructions": [
+        "Practice a hotel check-in conversation.",
+        "Learn common accommodation vocabulary.",
+        "Practice requesting assistance.",
+        "Review useful checkout phrases."
+      ],
+      "tip": "Save your hotel's full address before traveling.",
+      "practice": {
+        "type": "conversation",
+        "repeatEach": 2,
+        "shuffle": false
+      },
+      "completion": {
+        "minimumPracticed": 12,
+        "minimumLearned": 9
+      }
+    },
+    {
+      "id": "lesson-7",
+      "title": "Shopping Adventures",
+      "subtitle": "Markets, money, and prices",
+      "category": "shopping",
+      "level": "traveler",
+      "difficulty": 2,
+      "durationMinutes": 12,
+      "icon": "🛍️",
+      "description": "Learn how to ask prices, shop at markets, and discuss payment methods.",
+      "objectives": [
+        "Ask how much something costs",
+        "Ask about discounts",
+        "Discuss cash and card payments",
+        "Ask about sizes and colors"
+      ],
+      "phraseIds": [
+        "p076",
+        "p077",
+        "p078",
+        "p079",
+        "p080",
+        "p081",
+        "p082",
+        "p083",
+        "p084",
+        "p085",
+        "p086",
+        "p087",
+        "p088",
+        "p089",
+        "p090"
+      ],
+      "instructions": [
+        "Learn shopping vocabulary.",
+        "Practice asking prices.",
+        "Practice discussing payment methods.",
+        "Review market conversations."
+      ],
+      "tip": "Always confirm the price before agreeing to a purchase.",
+      "practice": {
+        "type": "conversation",
+        "repeatEach": 2,
+        "shuffle": true
+      },
+      "completion": {
+        "minimumPracticed": 12,
+        "minimumLearned": 9
+      }
+    },
+    {
+      "id": "lesson-8",
+      "title": "Staying Safe",
+      "subtitle": "Emergency communication",
+      "category": "safety",
+      "level": "traveler",
+      "difficulty": 2,
+      "durationMinutes": 15,
+      "icon": "🛡️",
+      "description": "Learn essential expressions for asking for assistance in difficult situations.",
+      "objectives": [
+        "Ask for help",
+        "Request police assistance",
+        "Explain that you are lost",
+        "Communicate that you feel unsafe",
+        "Ask someone to call a trusted contact"
+      ],
+      "phraseIds": [
+        "p091",
+        "p092",
+        "p093",
+        "p094",
+        "p102",
+        "p103",
+        "p104",
+        "p105"
+      ],
+      "instructions": [
+        "Listen to each emergency phrase.",
+        "Practice speaking clearly.",
+        "Learn to recognize the Thai writing.",
+        "Practice showing the phrase on your phone."
+      ],
+      "tip": "For an emergency, contact local emergency services directly. Do not rely on a language-learning app as your only way to request help.",
+      "practice": {
+        "type": "flashcards",
+        "repeatEach": 3,
+        "shuffle": false
+      },
+      "completion": {
+        "minimumPracticed": 8,
+        "minimumLearned": 6
+      }
+    },
+    {
+      "id": "lesson-9",
+      "title": "Medical Assistance",
+      "subtitle": "Health and medical vocabulary",
+      "category": "medical",
+      "level": "traveler",
+      "difficulty": 2,
+      "durationMinutes": 12,
+      "icon": "🏥",
+      "description": "Learn basic expressions for communicating medical needs.",
+      "objectives": [
+        "Ask for a doctor",
+        "Find a hospital",
+        "Explain common symptoms",
+        "Ask for a pharmacy"
+      ],
+      "phraseIds": [
+        "p095",
+        "p096",
+        "p097",
+        "p098",
+        "p099",
+        "p100",
+        "p101"
+      ],
+      "instructions": [
+        "Study medical vocabulary.",
+        "Practice explaining symptoms.",
+        "Review hospital-related expressions.",
+        "Learn how to show medical phrases to someone."
+      ],
+      "tip": "For medical emergencies, seek professional assistance immediately. Medical translations should be confirmed by a qualified interpreter when necessary.",
+      "practice": {
+        "type": "flashcards",
+        "repeatEach": 3,
+        "shuffle": false
+      },
+      "completion": {
+        "minimumPracticed": 7,
+        "minimumLearned": 5
+      }
+    },
+    {
+      "id": "lesson-10",
+      "title": "Island Adventures",
+      "subtitle": "Beaches, boats, and exploring",
+      "category": "adventure",
+      "level": "traveler",
+      "difficulty": 2,
+      "durationMinutes": 15,
+      "icon": "🏝️",
+      "description": "Learn useful expressions for enjoying Krabi and Koh Lanta.",
+      "objectives": [
+        "Ask about beaches",
+        "Discuss boat trips",
+        "Ask about snorkeling",
+        "Ask about safety equipment",
+        "Talk about beautiful scenery"
+      ],
+      "phraseIds": [
+        "p106",
+        "p107",
+        "p108",
+        "p109",
+        "p110",
+        "p111",
+        "p112",
+        "p113",
+        "p114",
+        "p115",
+        "p116",
+        "p117",
+        "p118",
+        "p119",
+        "p120"
+      ],
+      "instructions": [
+        "Learn beach and island vocabulary.",
+        "Practice asking about boat departures.",
+        "Learn how to ask about safety.",
+        "Practice describing your experiences."
+      ],
+      "tip": "Check weather, sea conditions, and local safety guidance before entering the water.",
+      "practice": {
+        "type": "conversation",
+        "repeatEach": 2,
+        "shuffle": true
+      },
+      "completion": {
+        "minimumPracticed": 12,
+        "minimumLearned": 9
+      }
+    },
+    {
+      "id": "lesson-11",
+      "title": "Real Thai Conversations",
+      "subtitle": "Building confidence",
+      "category": "conversation",
+      "level": "intermediate",
+      "difficulty": 3,
+      "durationMinutes": 20,
+      "icon": "🎓",
+      "description": "Practice longer conversations and useful expressions for communicating confidently.",
+      "objectives": [
+        "Explain that you are learning Thai",
+        "Ask someone to repeat something",
+        "Ask what words mean",
+        "Ask for recommendations",
+        "Express appreciation"
+      ],
+      "phraseIds": [
+        "p136",
+        "p137",
+        "p138",
+        "p139",
+        "p140",
+        "p141",
+        "p142",
+        "p143",
+        "p144",
+        "p145",
+        "p146",
+        "p147",
+        "p148",
+        "p149",
+        "p150"
+      ],
+      "instructions": [
+        "Review each conversation phrase.",
+        "Listen to normal-speed pronunciation.",
+        "Practice without reading the English.",
+        "Combine phrases into short conversations.",
+        "Mark expressions you can remember independently."
+      ],
+      "tip": "Focus on understanding and responding naturally rather than memorizing every word perfectly.",
+      "practice": {
+        "type": "conversation",
+        "repeatEach": 3,
+        "shuffle": false
+      },
+      "completion": {
+        "minimumPracticed": 12,
+        "minimumLearned": 10
+      }
+    }
+  ]
+}
