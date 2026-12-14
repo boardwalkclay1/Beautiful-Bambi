@@ -7,7 +7,7 @@ import { updateTripProgress } from "./modules/progress.js";
 import {
   renderPlaces,
   switchDestination
-} from "./modules/destinations.js";
+} from "/js/modules/destinations.js";
 import { renderPhrases } from "./modules/phrases.js";
 import { initCurrency } from "./modules/currency.js";
 import { initJournal } from "./modules/journal.js";
