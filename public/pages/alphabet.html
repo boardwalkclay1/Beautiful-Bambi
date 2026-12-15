@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176f65">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <title>Thai Alphabet | Bambi in Thailand 🌺</title>
+
+  <meta
+    name="description"
+    content="Learn Thai consonants, vowels, tones, numbers, and symbols with Bambi's Thai Language Academy."
+  >
+
+  <!-- SOCIAL PREVIEW -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bambi in Thailand">
+  <meta property="og:title" content="Thai Alphabet 🌺">
+
+  <meta
+    property="og:description"
+    content="Learn to recognize Thai letters, understand their sounds, and practice pronunciation."
+  >
+
+  <meta
+    property="og:url"
+    content="https://bambi-in-thailand.pages.dev/pages/alphabet.html"
+  >
+
+  <meta
+    property="og:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thai Alphabet 🌺">
+
+  <meta
+    name="twitter:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <!-- ICONS -->
+  <link rel="icon" href="/img/bambi-icon.jpg">
+  <link rel="apple-touch-icon" href="/img/bambi-icon.jpg">
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/language.css">
+
+  <style>
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fill, minmax(115px, 1fr));
+      gap: 12px;
+    }
+
+    .alphabet-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+
+      padding: 18px 10px;
+
+      background: #fffaf7;
+      border: 1px solid #eddcda;
+      border-radius: 16px;
+
+      text-align: center;
+    }
+
+    .alphabet-card strong {
+      font-size: 2rem;
+      color: #176f65;
+    }
+
+    .alphabet-card small {
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 650px) {
+      .alphabet-grid {
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="ambient" aria-hidden="true">
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <a href="/" class="brand">
+      🌺 Bambi <span>in Thailand</span>
+    </a>
+
+    <a href="/" class="btn btn-secondary">
+      ← Home
+    </a>
+
+  </header>
+
+  <main>
+
+    <!-- ALPHABET -->
+    <section class="panel">
+
+      <div class="section-heading">
+
+        <span class="section-kicker">
+          THAI LANGUAGE ACADEMY
+        </span>
+
+        <h2>Thai Alphabet 🔤</h2>
+
+        <p>
+          Discover Thai consonants, vowels,
+          tones, numbers, and symbols.
+          Tap a character to hear its pronunciation.
+        </p>
+
+      </div>
+
+      <!-- GROUP -->
+      <label for="alphabetGroup">
+        Choose a Section
+      </label>
+
+      <select id="alphabetGroup">
+        <option value="consonants">Consonants</option>
+        <option value="vowels">Vowels</option>
+        <option value="tones">Tones</option>
+        <option value="toneMarks">Tone Marks</option>
+        <option value="numbers">Numbers</option>
+        <option value="symbols">Symbols</option>
+      </select>
+
+      <!-- SEARCH -->
+      <label for="alphabetSearch">
+        Search Thai Characters
+      </label>
+
+      <input
+        id="alphabetSearch"
+        type="search"
+        placeholder="Search Thai, English, or pronunciation..."
+        autocomplete="off"
+      >
+
+      <!-- STATUS -->
+      <p
+        id="alphabetStatus"
+        class="status-text"
+        role="status"
+      >
+        Loading Thai alphabet...
+      </p>
+
+      <!-- JAVASCRIPT RESULTS -->
+      <div
+        id="alphabetContent"
+        class="alphabet-grid"
+        aria-live="polite"
+      ></div>
+
+    </section>
+
+    <!-- NAVIGATION -->
+    <section class="panel">
+
+      <div class="section-heading">
+        <h2>Keep Learning 🌺</h2>
+      </div>
+
+      <div class="button-row">
+
+        <a href="/pages/phrases.html" class="btn btn-secondary">
+          🗣️ Phrases
+        </a>
+
+        <a href="/pages/dictionary.html" class="btn btn-secondary">
+          📖 Dictionary
+        </a>
+
+        <a href="/pages/lessons.html" class="btn btn-secondary">
+          🎓 Lessons
+        </a>
+
+        <a href="/pages/practice.html" class="btn btn-secondary">
+          🎤 Practice
+        </a>
+
+        <a href="/" class="btn btn-primary">
+          🏠 Home
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🌺 Bambi in Thailand</p>
+    <small>Made with care, just for you.</small>
+  </footer>
+
+  <!-- PAGE JAVASCRIPT -->
+  <script
+    type="module"
+    src="/js/pages/alphabet-page.js"
+  ></script>
+
+</body>
+</html>
