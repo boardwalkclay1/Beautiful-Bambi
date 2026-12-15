@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +11,12 @@
 
   <meta
     name="description"
-    content="Bambi's Thai phrasebook. Search essential Thai phrases, learn pronunciation, and practice speaking Thai."
+    content="Bambi's advanced Thai phrasebook. Search essential Thai phrases, save favorites, hear pronunciation, and practice speaking Thai."
+  >
+
+  <link
+    rel="canonical"
+    href="https://bambi-in-thailand.pages.dev/pages/phrases.html"
   >
 
   <!-- SOCIAL PREVIEW -->
@@ -20,7 +26,7 @@
 
   <meta
     property="og:description"
-    content="Learn essential Thai phrases for your Thailand adventure."
+    content="Search Thai phrases, hear pronunciation, and save your favorites for your Thailand adventure."
   >
 
   <meta
@@ -33,6 +39,11 @@
     content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
   >
 
+  <meta
+    property="og:image:alt"
+    content="Bambi in Thailand Thai Phrasebook"
+  >
+
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Thai Phrasebook 🌺">
 
@@ -42,7 +53,7 @@
   >
 
   <!-- ICONS -->
-  <link rel="icon" href="/img/bambi-icon.jpg">
+  <link rel="icon" type="image/jpeg" href="/img/bambi-icon.jpg">
   <link rel="apple-touch-icon" href="/img/bambi-icon.jpg">
 
   <!-- FONTS -->
@@ -57,11 +68,317 @@
   <!-- STYLES -->
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/language.css">
+
+  <style>
+    .phrase-page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-bottom: 50px;
+    }
+
+    .phrase-intro {
+      padding: 35px 0 20px;
+    }
+
+    .phrase-intro h1 {
+      margin: 8px 0 12px;
+
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+
+      color: var(--deep-green, #103e3a);
+    }
+
+    .phrase-intro p {
+      max-width: 600px;
+      margin: 0;
+
+      color: var(--muted, #71847b);
+      font-size: 0.95rem;
+    }
+
+    .phrase-search-panel {
+      padding: 28px;
+    }
+
+    .phrase-search-panel .section-heading {
+      margin-bottom: 20px;
+    }
+
+    .phrase-search-box {
+      position: relative;
+    }
+
+    #phraseSearch {
+      width: 100%;
+      min-height: 56px;
+
+      padding: 15px 20px;
+
+      border: 1px solid #bcd9c8;
+      border-radius: 16px;
+
+      background: white;
+      color: #193b36;
+
+      font-size: 1rem;
+
+      box-shadow:
+        0 5px 20px rgba(23, 111, 101, 0.06);
+    }
+
+    #phraseSearch:focus {
+      border-color: #176f65;
+
+      box-shadow:
+        0 0 0 3px rgba(23, 111, 101, 0.12);
+
+      outline: none;
+    }
+
+    .phrase-filter-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .phrase-filter-grid label {
+      margin: 0;
+
+      color: #193b36;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .phrase-filter-grid select {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 8px;
+    }
+
+    .phrase-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      margin: 25px 0 15px;
+    }
+
+    #phraseStatus {
+      margin: 0;
+
+      color: #176f65;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .phrase-help {
+      color: #71847b;
+      font-size: 0.78rem;
+    }
+
+    #phraseList {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    #phraseList .phrase-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+
+      min-width: 0;
+      padding: 22px;
+
+      border: 1px solid #e2eadf;
+      border-radius: 19px;
+
+      background: #fffefa;
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    #phraseList .phrase-card:hover {
+      transform: translateY(-3px);
+
+      border-color: #b8d7c8;
+
+      box-shadow:
+        0 12px 25px rgba(46, 115, 94, 0.1);
+    }
+
+    #phraseList .phrase-card.favorite {
+      border-color: #d4a85c;
+      background: #fffaf0;
+    }
+
+    #phraseList .phrase-card strong {
+      font-size: 1.05rem;
+      color: #103e3a;
+    }
+
+    #phraseList .phrase-card .thai {
+      margin: 5px 0;
+
+      font-family:
+        "Noto Sans Thai",
+        Tahoma,
+        system-ui,
+        sans-serif;
+
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      font-weight: 600;
+      line-height: 1.8;
+
+      color: #176f65;
+
+      overflow-wrap: anywhere;
+    }
+
+    #phraseList .phrase-card small {
+      color: #71847b;
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+    }
+
+    .phrase-category {
+      display: inline-block;
+
+      padding: 5px 10px;
+
+      border-radius: 999px;
+      background: #e8f3ed;
+
+      color: #176f65 !important;
+
+      font-size: 0.72rem !important;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    #phraseList .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      width: 100%;
+      margin-top: auto;
+      padding-top: 15px;
+    }
+
+    #phraseList .button-row button {
+      flex: 1 1 auto;
+
+      min-height: 40px;
+      padding: 9px 12px;
+
+      border-radius: 999px;
+
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    #phraseList mark {
+      padding: 1px 3px;
+
+      border-radius: 4px;
+
+      background: #ffe4a8;
+      color: #193b36;
+    }
+
+    .phrase-pagination {
+      display: flex;
+      justify-content: center;
+
+      margin: 30px 0 10px;
+    }
+
+    #showMorePhrases {
+      min-width: 200px;
+    }
+
+    #showMorePhrases[hidden] {
+      display: none !important;
+    }
+
+    .phrase-navigation {
+      margin-top: 30px;
+    }
+
+    .phrase-navigation .button-row {
+      margin-top: 20px;
+    }
+
+    @media (max-width: 750px) {
+      .phrase-filter-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+
+      #phraseList {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .phrase-intro {
+        padding: 25px 5px 10px;
+      }
+
+      .phrase-intro h1 {
+        font-size: 2.3rem;
+      }
+
+      .phrase-search-panel {
+        padding: 22px 17px;
+      }
+
+      .phrase-filter-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      #phraseList .phrase-card {
+        padding: 19px;
+      }
+
+      #phraseList .phrase-card .thai {
+        font-size: 1.6rem;
+      }
+
+      #phraseList .button-row button {
+        flex: 1 1 calc(50% - 8px);
+      }
+
+      .phrase-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- BACKGROUND -->
+  <!-- FLOATING FLOWERS -->
   <div class="ambient" aria-hidden="true">
     <span>✿</span>
     <span>❀</span>
@@ -84,101 +401,225 @@
 
   </header>
 
-  <main>
+  <main class="phrase-page">
 
-    <!-- INTRODUCTION -->
-    <section class="panel">
+    <!-- PAGE INTRO -->
+    <section class="phrase-intro">
+
+      <span class="section-kicker">
+        THAI LANGUAGE ACADEMY
+      </span>
+
+      <h1>Thai Phrasebook 🗣️</h1>
+
+      <p>
+        Find the right words, hear how they're pronounced,
+        and save the phrases you use most.
+      </p>
+
+    </section>
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="panel phrase-search-panel">
 
       <div class="section-heading">
 
         <span class="section-kicker">
-          THAI LANGUAGE ACADEMY
+          FIND YOUR WORDS
         </span>
 
-        <h2>Thai Phrasebook 🗣️</h2>
+        <h2>Search Thai Phrases 🌸</h2>
 
         <p>
-          Find the right words, hear their pronunciation,
-          and practice speaking Thai.
+          Search in English, Thai, pronunciation,
+          or keywords.
         </p>
 
       </div>
 
-      <!-- SEARCH -->
-      <label for="phraseSearch">
-        Search Thai Phrases
-      </label>
+      <!-- SEARCH INPUT -->
+      <div class="phrase-search-box">
 
-      <input
-        id="phraseSearch"
-        type="search"
-        placeholder="Bathroom, food, taxi, help..."
-        autocomplete="off"
-      >
+        <label for="phraseSearch">
+          What do you need to say?
+        </label>
 
-      <!-- CATEGORY -->
-      <label for="phraseCategory">
-        Category
-      </label>
+        <input
+          id="phraseSearch"
+          type="search"
+          placeholder="Bathroom, taxi, food, help..."
+          autocomplete="off"
+          spellcheck="false"
+        >
 
-      <select id="phraseCategory">
-        <option value="">All Categories</option>
-      </select>
+      </div>
 
-      <!-- FILTER -->
-      <label for="phraseFilter">
-        Show Phrases
-      </label>
+      <!-- FILTERS -->
+      <div class="phrase-filter-grid">
 
-      <select id="phraseFilter">
-        <option value="all">All Phrases</option>
-        <option value="essential">Essential Only</option>
-      </select>
+        <div>
 
-      <!-- STATUS -->
-      <p
-        id="phraseStatus"
-        class="status-text"
-        role="status"
-      >
-        Loading Thai phrases...
-      </p>
+          <label for="phraseCategory">
+            Category
+          </label>
 
-      <!-- JAVASCRIPT RESULTS -->
+          <select id="phraseCategory">
+            <option value="">
+              All Categories
+            </option>
+          </select>
+
+        </div>
+
+        <div>
+
+          <label for="phraseFilter">
+            Show Phrases
+          </label>
+
+          <select id="phraseFilter">
+
+            <option value="all">
+              All Phrases
+            </option>
+
+            <option value="essential">
+              Essential Only
+            </option>
+
+            <option value="favorites">
+              My Favorites
+            </option>
+
+            <option value="recent">
+              Recently Used
+            </option>
+
+          </select>
+
+        </div>
+
+        <div>
+
+          <label for="phraseSort">
+            Sort Results
+          </label>
+
+          <select id="phraseSort">
+
+            <option value="relevance">
+              Most Relevant
+            </option>
+
+            <option value="essential">
+              Essential First
+            </option>
+
+            <option value="alphabetical">
+              A to Z
+            </option>
+
+            <option value="difficulty">
+              Easiest First
+            </option>
+
+            <option value="recent">
+              Recently Used
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- RESULTS TOOLBAR -->
+      <div class="phrase-toolbar">
+
+        <p
+          id="phraseStatus"
+          role="status"
+          aria-live="polite"
+        >
+          Loading Thai phrases...
+        </p>
+
+        <span class="phrase-help">
+          Tap Listen, Slow, Copy, or Save.
+        </span>
+
+      </div>
+
+      <!-- SEARCH RESULTS -->
       <div
         id="phraseList"
         class="phrase-grid"
         aria-live="polite"
       ></div>
 
+      <!-- PAGINATION -->
+      <div class="phrase-pagination">
+
+        <button
+          id="showMorePhrases"
+          type="button"
+          class="btn btn-primary"
+          hidden
+        >
+          Show More
+        </button>
+
+      </div>
+
     </section>
 
     <!-- NAVIGATION -->
-    <section class="panel">
+    <section class="panel phrase-navigation">
 
       <div class="section-heading">
-        <h2>Keep Learning 🌺</h2>
+
+        <span class="section-kicker">
+          KEEP LEARNING
+        </span>
+
+        <h2>Your Thai Language Academy 🌺</h2>
+
       </div>
 
       <div class="button-row">
 
-        <a href="/pages/dictionary.html" class="btn btn-secondary">
+        <a
+          href="/pages/dictionary.html"
+          class="btn btn-secondary"
+        >
           📖 Dictionary
         </a>
 
-        <a href="/pages/alphabet.html" class="btn btn-secondary">
+        <a
+          href="/pages/alphabet.html"
+          class="btn btn-secondary"
+        >
           🔤 Alphabet
         </a>
 
-        <a href="/pages/lessons.html" class="btn btn-secondary">
+        <a
+          href="/pages/lessons.html"
+          class="btn btn-secondary"
+        >
           🎓 Lessons
         </a>
 
-        <a href="/pages/practice.html" class="btn btn-secondary">
+        <a
+          href="/pages/practice.html"
+          class="btn btn-secondary"
+        >
           🎤 Practice
         </a>
 
-        <a href="/" class="btn btn-primary">
+        <a
+          href="/"
+          class="btn btn-primary"
+        >
           🏠 Home
         </a>
 
@@ -188,6 +629,7 @@
 
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <p>🌺 Bambi in Thailand</p>
     <small>Made with care, just for you.</small>
