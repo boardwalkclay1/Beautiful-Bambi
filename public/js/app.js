@@ -4,10 +4,6 @@ import { TRIP } from "./data/trip.js";
 import { settings, saveSettings } from "./modules/settings.js";
 import { updateClock } from "./modules/clock.js";
 import { updateTripProgress } from "./modules/progress.js";
-import {
-  renderPlaces,
-  switchDestination
-} from "/js/modules/destinations.js";
 import { renderPhrases } from "./modules/phrases.js";
 import { initCurrency } from "./modules/currency.js";
 import { initJournal } from "./modules/journal.js";
