@@ -3,8 +3,15 @@
 // =====================================================
 // BAMBI IN THAILAND
 // HOMEPAGE CONTROLLER
-// Independent of app.js, destinations.js and voice.js
+// Voice handled by /js/language/voice.js
+// No app.js or destinations.js
 // =====================================================
+
+import {
+  speakThai,
+  speakEnglish,
+  initializeVoice
+} from "./language/voice.js";
 
 const $ = id => document.getElementById(id);
 
@@ -66,50 +73,31 @@ function updateClock() {
 }
 
 // =====================================================
-// SPEECH ENGINE
+// VOICE CONTROLS
 // =====================================================
 
-function speakText(text, lang = "th-TH", slow = false) {
-  if (!text || !window.speechSynthesis) {
-    notify("Speech is unavailable.");
-    return;
-  }
+function playThai(text, slow = false) {
+  if (!text) return;
 
-  const synth = window.speechSynthesis;
+  const success = speakThai(text, { slow });
 
-  const voices = synth.getVoices();
-
-  const voice =
-    voices.find(v =>
-      v.lang.toLowerCase() === lang.toLowerCase()
-    ) ||
-    voices.find(v =>
-      v.lang.toLowerCase().startsWith(
-        lang.slice(0, 2).toLowerCase()
-      )
-    );
-
-  if (lang === "th-TH" && !voice) {
+  if (!success) {
     notify(
-      "Thai voice unavailable. Show the Thai text instead."
+      "Thai voice unavailable on this device."
     );
-    return;
   }
+}
 
-  synth.cancel();
+function playEnglish(text, slow = false) {
+  if (!text) return;
 
-  const utterance = new SpeechSynthesisUtterance(text);
+  const success = speakEnglish(text, { slow });
 
-  utterance.lang = lang;
-  utterance.rate = slow ? 0.65 : 0.9;
-  utterance.pitch = 1;
-  utterance.volume = 1;
-
-  if (voice) {
-    utterance.voice = voice;
+  if (!success) {
+    notify(
+      "English voice unavailable on this device."
+    );
   }
-
-  synth.speak(utterance);
 }
 
 // =====================================================
@@ -122,7 +110,9 @@ function matches(item, query) {
     item.thai,
     item.pronunciation,
     item.category,
-    ...(Array.isArray(item.keywords) ? item.keywords : [])
+    ...(Array.isArray(item.keywords)
+      ? item.keywords
+      : [])
   ];
 
   return fields.some(value =>
@@ -149,7 +139,8 @@ function createPhraseCard(item) {
   thai.textContent = item.thai || "";
 
   const pronunciation = document.createElement("small");
-  pronunciation.textContent = item.pronunciation || "";
+  pronunciation.textContent =
+    item.pronunciation || "";
 
   const buttons = document.createElement("div");
   buttons.className = "button-row";
@@ -160,7 +151,7 @@ function createPhraseCard(item) {
   listen.textContent = "🔊 Listen";
 
   listen.addEventListener("click", () => {
-    speakText(item.thai, "th-TH");
+    playThai(item.thai);
   });
 
   const slow = document.createElement("button");
@@ -169,7 +160,7 @@ function createPhraseCard(item) {
   slow.textContent = "🐢 Slow";
 
   slow.addEventListener("click", () => {
-    speakText(item.thai, "th-TH", true);
+    playThai(item.thai, true);
   });
 
   buttons.append(listen, slow);
@@ -196,13 +187,14 @@ function displayResults(items) {
   container.replaceChildren();
 
   if (!items.length) {
-    status("languageStatus", "No matching phrases found.");
+    status(
+      "languageStatus",
+      "No matching phrases found."
+    );
     return;
   }
 
-  const limited = items.slice(0, 20);
-
-  limited.forEach(item => {
+  items.slice(0, 20).forEach(item => {
     container.append(createPhraseCard(item));
   });
 
@@ -256,7 +248,10 @@ function searchAll() {
 // =====================================================
 
 async function loadLanguageData() {
-  status("languageStatus", "Loading Thai phrases...");
+  status(
+    "languageStatus",
+    "Loading Thai phrases..."
+  );
 
   const paths = [
     ...PHRASE_FILES,
@@ -285,7 +280,9 @@ async function loadLanguageData() {
 
   phrases = results
     .slice(0, 10)
-    .filter(result => result.status === "fulfilled")
+    .filter(result =>
+      result.status === "fulfilled"
+    )
     .flatMap(result => result.value);
 
   words =
@@ -300,14 +297,20 @@ async function loadLanguageData() {
   );
 
   if (failed.length) {
-    console.warn("Some language files failed:", failed);
+    console.warn(
+      "Some language files failed:",
+      failed
+    );
 
     status(
       "languageStatus",
       `${failed.length} language file(s) unavailable.`
     );
   } else {
-    status("languageStatus", "Ready to search.");
+    status(
+      "languageStatus",
+      "Ready to search."
+    );
   }
 
   if ($("phraseSearch").value.trim()) {
@@ -324,8 +327,14 @@ function populateEssentialPhrases() {
 
   if (!select) return;
 
-  select.innerHTML =
-    '<option value="">Choose a phrase...</option>';
+  select.replaceChildren();
+
+  const placeholder = document.createElement("option");
+
+  placeholder.value = "";
+  placeholder.textContent = "Choose a phrase...";
+
+  select.append(placeholder);
 
   phrases
     .filter(item => item.essential === true)
@@ -344,10 +353,13 @@ function selectEssentialPhrase() {
 
   if (!id) {
     $("phraseResults").replaceChildren();
+    status("languageStatus", "");
     return;
   }
 
-  const phrase = phrases.find(item => item.id === id);
+  const phrase = phrases.find(item =>
+    item.id === id
+  );
 
   displayResults(phrase ? [phrase] : []);
 }
@@ -360,7 +372,10 @@ function translateText() {
   const text = $("translateInput").value.trim();
 
   if (!text) {
-    status("translateStatus", "Enter something to translate.");
+    status(
+      "translateStatus",
+      "Enter something to translate."
+    );
     return;
   }
 
@@ -368,7 +383,9 @@ function translateText() {
 
   const [source, target] = direction.split("-");
 
-  const url = new URL("https://translate.google.com/");
+  const url = new URL(
+    "https://translate.google.com/"
+  );
 
   url.searchParams.set("sl", source);
   url.searchParams.set("tl", target);
@@ -387,6 +404,10 @@ function translateText() {
   );
 }
 
+// =====================================================
+// SWAP LANGUAGES
+// =====================================================
+
 function swapLanguages() {
   const select = $("translateDirection");
 
@@ -396,22 +417,28 @@ function swapLanguages() {
       : "en-th";
 }
 
+// =====================================================
+// LISTEN TO TRANSLATOR INPUT
+// =====================================================
+
 function listenToInput() {
   const text = $("translateInput").value.trim();
 
   if (!text) {
-    status("translateStatus", "Enter something first.");
+    status(
+      "translateStatus",
+      "Enter something first."
+    );
     return;
   }
 
   const direction = $("translateDirection").value;
 
-  const language =
-    direction === "th-en"
-      ? "th-TH"
-      : "en-US";
-
-  speakText(text, language);
+  if (direction === "th-en") {
+    playThai(text);
+  } else {
+    playEnglish(text);
+  }
 }
 
 // =====================================================
@@ -435,7 +462,8 @@ function updateCurrency() {
     baht < 0 ||
     rate <= 0
   ) {
-    result.textContent = "Enter a valid exchange rate.";
+    result.textContent =
+      "Enter a valid exchange rate.";
     return;
   }
 
@@ -497,6 +525,10 @@ const categories = [
   }
 ];
 
+// =====================================================
+// RENDER PLACES
+// =====================================================
+
 function renderPlaces() {
   const container = $("placeCategories");
 
@@ -541,11 +573,17 @@ function shareLocation() {
   const output = $("locationStatus");
 
   if (!navigator.geolocation) {
-    status("locationStatus", "GPS unavailable.");
+    status(
+      "locationStatus",
+      "GPS unavailable."
+    );
     return;
   }
 
-  status("locationStatus", "Getting your location...");
+  status(
+    "locationStatus",
+    "Getting your location..."
+  );
 
   navigator.geolocation.getCurrentPosition(
     async position => {
@@ -572,7 +610,10 @@ function shareLocation() {
             url: link
           });
 
-          status("locationStatus", "Location shared.");
+          status(
+            "locationStatus",
+            "Location shared."
+          );
         } else if (
           navigator.clipboard &&
           window.isSecureContext
@@ -623,6 +664,9 @@ function shareLocation() {
 // =====================================================
 
 function initializeHome() {
+  // Initialize voice engine
+  initializeVoice();
+
   // Thailand clock
   updateClock();
 
@@ -684,7 +728,10 @@ function initializeHome() {
 
   // Load language JSON
   loadLanguageData().catch(error => {
-    console.error("Language loading failed:", error);
+    console.error(
+      "Language loading failed:",
+      error
+    );
 
     status(
       "languageStatus",
