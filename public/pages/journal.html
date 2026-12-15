@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176f65">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <title>Travel Journal | Bambi in Thailand 🌺</title>
+
+  <meta
+    name="description"
+    content="Bambi's personal Thailand travel journal. Save memories from 19 beautiful days in Krabi and Koh Lanta."
+  >
+
+  <!-- SOCIAL PREVIEW -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bambi in Thailand">
+  <meta property="og:title" content="Bambi's Travel Journal 🌺">
+
+  <meta
+    property="og:description"
+    content="A beautiful place to remember every moment of Bambi's Thailand adventure."
+  >
+
+  <meta
+    property="og:url"
+    content="https://bambi-in-thailand.pages.dev/pages/journal.html"
+  >
+
+  <meta
+    property="og:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bambi's Travel Journal 🌺">
+
+  <meta
+    name="twitter:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <!-- ICONS -->
+  <link rel="icon" href="/img/bambi-icon.jpg">
+  <link rel="apple-touch-icon" href="/img/bambi-icon.jpg">
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/language.css">
+
+  <style>
+    .journal-card {
+      padding: 25px;
+
+      background: white;
+      border: 1px solid #e8e4db;
+      border-radius: 20px;
+    }
+
+    .journal-card textarea {
+      min-height: 220px;
+      resize: vertical;
+    }
+
+    .journal-progress {
+      padding: 18px;
+      margin: 20px 0;
+
+      background: #e8f3ed;
+      border-radius: 15px;
+    }
+
+    .journal-progress-track {
+      height: 10px;
+
+      background: #d4e7db;
+      border-radius: 20px;
+
+      overflow: hidden;
+    }
+
+    #journalProgressFill {
+      width: 0%;
+      height: 100%;
+
+      background: #176f65;
+      border-radius: inherit;
+
+      transition: width 0.4s ease;
+    }
+
+    .journal-memories {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+      gap: 15px;
+    }
+
+    .memory-card {
+      padding: 20px;
+
+      background: #fffaf7;
+      border: 1px solid #eadfda;
+      border-radius: 17px;
+    }
+
+    .memory-card h3 {
+      margin-top: 0;
+      color: #176f65;
+    }
+
+    .memory-card p {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .journal-note {
+      padding: 22px;
+      margin: 25px 0;
+
+      background: #f9e4e2;
+      border-radius: 18px;
+
+      text-align: center;
+    }
+
+    .journal-note p {
+      font-family: Georgia, serif;
+      font-style: italic;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="ambient" aria-hidden="true">
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <a href="/" class="brand">
+      🌺 Bambi <span>in Thailand</span>
+    </a>
+
+    <a href="/" class="btn btn-secondary">
+      ← Home
+    </a>
+
+  </header>
+
+  <main>
+
+    <!-- INTRO -->
+    <section class="panel">
+
+      <div class="section-heading">
+
+        <span class="section-kicker">
+          YOUR THAILAND MEMORIES
+        </span>
+
+        <h2>19 Little Memories 📖</h2>
+
+        <p>
+          Every day brings a new adventure.
+          Save your favorite moments so you
+          can remember them whenever you want.
+        </p>
+
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="journal-progress">
+
+        <strong id="journalProgressText">
+          0 of 19 days remembered
+        </strong>
+
+        <div class="journal-progress-track">
+          <div id="journalProgressFill"></div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- JOURNAL EDITOR -->
+    <section class="panel">
+
+      <div class="section-heading">
+
+        <span class="section-kicker">
+          WRITE YOUR STORY
+        </span>
+
+        <h2>Today's Adventure 🌸</h2>
+
+      </div>
+
+      <div class="journal-card">
+
+        <label for="journalDay">
+          Choose Your Adventure Day
+        </label>
+
+        <select id="journalDay">
+          <option value="">Choose a day...</option>
+        </select>
+
+        <label for="journalTitle">
+          Give Your Memory a Title
+        </label>
+
+        <input
+          id="journalTitle"
+          type="text"
+          placeholder="A beautiful sunset, a new friend..."
+        >
+
+        <label for="journalEntry">
+          What Made Today Special?
+        </label>
+
+        <textarea
+          id="journalEntry"
+          rows="8"
+          placeholder="Where did you go? What did you see? What made you smile?"
+        ></textarea>
+
+        <div class="button-row">
+
+          <button
+            id="saveJournal"
+            type="button"
+            class="btn btn-primary"
+          >
+            ♡ Save My Memory
+          </button>
+
+          <button
+            id="deleteJournal"
+            type="button"
+            class="btn btn-secondary"
+          >
+            Delete This Entry
+          </button>
+
+        </div>
+
+        <p
+          id="journalStatus"
+          class="status-text"
+          role="status"
+        ></p>
+
+      </div>
+
+    </section>
+
+    <!-- SAVED MEMORIES -->
+    <section class="panel">
+
+      <div class="section-heading">
+
+        <span class="section-kicker">
+          YOUR ADVENTURE COLLECTION
+        </span>
+
+        <h2>Saved Memories 🌺</h2>
+
+        <p>
+          Your favorite moments, collected
+          one beautiful day at a time.
+        </p>
+
+      </div>
+
+      <div
+        id="journalMemories"
+        class="journal-memories"
+        aria-live="polite"
+      ></div>
+
+      <div class="button-row">
+
+        <button
+          id="exportJournal"
+          type="button"
+          class="btn btn-primary"
+        >
+          📥 Export My Journal
+        </button>
+
+      </div>
+
+      <p class="hint">
+        Memories are stored in this browser
+        on this device. Export your journal
+        to keep a backup.
+      </p>
+
+    </section>
+
+    <!-- PERSONAL NOTE -->
+    <section class="panel">
+
+      <div class="journal-note">
+
+        <h2>A Little Note from Clay ♡</h2>
+
+        <p>
+          I hope every day of this adventure
+          gives you something beautiful to remember.
+          Enjoy every moment, Bambi.
+        </p>
+
+        <strong>
+          Made just for you 🌺
+        </strong>
+
+      </div>
+
+    </section>
+
+    <!-- NAVIGATION -->
+    <section class="panel">
+
+      <div class="section-heading">
+        <h2>Your Travel Toolkit 🌺</h2>
+      </div>
+
+      <div class="button-row">
+
+        <a href="/pages/explore.html" class="btn btn-secondary">
+          🏝️ Explore
+        </a>
+
+        <a href="/pages/phrases.html" class="btn btn-secondary">
+          🗣️ Thai Phrases
+        </a>
+
+        <a href="/pages/dictionary.html" class="btn btn-secondary">
+          📖 Dictionary
+        </a>
+
+        <a href="/pages/safety.html" class="btn btn-secondary">
+          🛡️ Safety
+        </a>
+
+        <a href="/" class="btn btn-primary">
+          🏠 Home
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🌺 Bambi in Thailand</p>
+    <small>Made with care, just for you.</small>
+  </footer>
+
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- PAGE JAVASCRIPT -->
+  <script
+    type="module"
+    src="/js/pages/journal-page.js"
+  ></script>
+
+</body>
+</html>
