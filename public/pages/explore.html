@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176f65">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <title>Explore Thailand | Bambi in Thailand 🌺</title>
+
+  <meta
+    name="description"
+    content="Discover spas, nail salons, restaurants, beaches, sightseeing, and beautiful places in Krabi and Koh Lanta."
+  >
+
+  <!-- SOCIAL PREVIEW -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bambi in Thailand">
+  <meta property="og:title" content="Explore Thailand 🌴">
+
+  <meta
+    property="og:description"
+    content="Discover beautiful places, delicious food, spas, and adventures in Krabi and Koh Lanta."
+  >
+
+  <meta
+    property="og:url"
+    content="https://bambi-in-thailand.pages.dev/pages/explore.html"
+  >
+
+  <meta
+    property="og:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Explore Thailand 🌴">
+
+  <meta
+    name="twitter:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <!-- ICONS -->
+  <link rel="icon" href="/img/bambi-icon.jpg">
+  <link rel="apple-touch-icon" href="/img/bambi-icon.jpg">
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/language.css">
+
+  <style>
+    .explore-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .explore-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      padding: 22px;
+
+      background: white;
+      border: 1px solid #dce9df;
+      border-radius: 18px;
+    }
+
+    .explore-card h3 {
+      color: #176f65;
+      margin: 0;
+    }
+
+    .explore-card p {
+      color: #71847b;
+      margin: 0;
+    }
+
+    .explore-card .btn {
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="ambient" aria-hidden="true">
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <a href="/" class="brand">
+      🌺 Bambi <span>in Thailand</span>
+    </a>
+
+    <a href="/" class="btn btn-secondary">
+      ← Home
+    </a>
+
+  </header>
+
+  <main>
+
+    <!-- EXPLORE -->
+    <section class="panel">
+
+      <div class="section-heading">
+
+        <span class="section-kicker">
+          DISCOVER THAILAND
+        </span>
+
+        <h2>Explore Krabi &amp; Koh Lanta 🌴</h2>
+
+        <p>
+          Find beautiful places, relaxing spas,
+          nail salons, restaurants, beaches,
+          and unforgettable experiences.
+        </p>
+
+      </div>
+
+      <!-- DESTINATION -->
+      <label for="exploreDestination">
+        Where are you exploring?
+      </label>
+
+      <select id="exploreDestination">
+        <option value="Krabi">Krabi</option>
+        <option value="Koh Lanta">Koh Lanta</option>
+      </select>
+
+      <!-- CATEGORY -->
+      <label for="exploreCategory">
+        What would you like to find?
+      </label>
+
+      <select id="exploreCategory">
+        <option value="">All Categories</option>
+        <option value="spas">💆 Spas &amp; Massage</option>
+        <option value="nails">💅 Nail Salons</option>
+        <option value="restaurants">🍜 Restaurants</option>
+        <option value="cafes">☕ Cafés</option>
+        <option value="beaches">🏖️ Beaches</option>
+        <option value="sightseeing">📸 Sightseeing</option>
+        <option value="shopping">🛍️ Shopping</option>
+        <option value="transport">🚕 Transportation</option>
+      </select>
+
+      <!-- SEARCH -->
+      <label for="exploreSearch">
+        Search Places
+      </label>
+
+      <input
+        id="exploreSearch"
+        type="search"
+        placeholder="Search activities or places..."
+        autocomplete="off"
+      >
+
+      <!-- STATUS -->
+      <p
+        id="exploreStatus"
+        class="status-text"
+        role="status"
+      >
+        Discovering places...
+      </p>
+
+      <!-- JAVASCRIPT RESULTS -->
+      <div
+        id="exploreContent"
+        class="explore-grid"
+        aria-live="polite"
+      ></div>
+
+    </section>
+
+    <!-- NAVIGATION -->
+    <section class="panel">
+
+      <div class="section-heading">
+        <h2>Your Travel Toolkit 🌺</h2>
+      </div>
+
+      <div class="button-row">
+
+        <a href="/pages/phrases.html" class="btn btn-secondary">
+          🗣️ Thai Phrases
+        </a>
+
+        <a href="/pages/dictionary.html" class="btn btn-secondary">
+          📖 Dictionary
+        </a>
+
+        <a href="/pages/safety.html" class="btn btn-secondary">
+          🛡️ Safety
+        </a>
+
+        <a href="/pages/journal.html" class="btn btn-secondary">
+          📔 Journal
+        </a>
+
+        <a href="/" class="btn btn-primary">
+          🏠 Home
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🌺 Bambi in Thailand</p>
+    <small>Made with care, just for you.</small>
+  </footer>
+
+  <!-- PAGE JAVASCRIPT -->
+  <script
+    type="module"
+    src="/js/pages/explore-page.js"
+  ></script>
+
+</body>
+</html>
