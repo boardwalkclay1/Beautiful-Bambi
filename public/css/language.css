@@ -1,0 +1,844 @@
+/* =====================================================
+   BAMBI IN THAILAND
+   THAI LANGUAGE ACADEMY
+   LANGUAGE.CSS
+===================================================== */
+
+:root {
+  --thai-green: #176f65;
+  --thai-dark: #103e3a;
+  --thai-mint: #e8f3ed;
+  --thai-cream: #fffaf3;
+  --thai-pink: #f4c9c8;
+  --thai-gold: #d4a85c;
+  --thai-border: #dce9df;
+  --thai-muted: #71847b;
+}
+
+/* =====================================================
+   LANGUAGE PAGE LAYOUT
+===================================================== */
+
+#language,
+#phrases,
+#dictionary,
+#alphabet,
+#lessons,
+#practice {
+  scroll-margin-top: 90px;
+}
+
+#language,
+#phrases {
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #f4f9f2
+  );
+}
+
+#dictionary {
+  background: linear-gradient(
+    145deg,
+    #fffdf9,
+    #f8f2e8
+  );
+}
+
+#alphabet {
+  background: linear-gradient(
+    145deg,
+    #fffaf8,
+    #f9eeee
+  );
+}
+
+#lessons {
+  background: linear-gradient(
+    145deg,
+    #f9fcf7,
+    #eaf4ed
+  );
+}
+
+#practice {
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #f4eee7
+  );
+}
+
+/* =====================================================
+   SEARCH AND FILTER CONTROLS
+===================================================== */
+
+#phraseSearch,
+#dictionarySearch,
+#alphabetSearch,
+#lessonSearch {
+  width: 100%;
+  min-height: 50px;
+
+  padding: 14px 18px;
+
+  border: 1px solid #c9ddd0;
+  border-radius: 15px;
+
+  background: white;
+  color: var(--ink, #193b36);
+
+  font-size: 1rem;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#phraseSearch:focus,
+#dictionarySearch:focus,
+#alphabetSearch:focus,
+#lessonSearch:focus {
+  border-color: var(--thai-green);
+
+  box-shadow:
+    0 0 0 3px rgba(23, 111, 101, 0.12);
+
+  outline: none;
+}
+
+#phraseCategory,
+#phraseFilter,
+#dictionaryCategory,
+#alphabetGroup,
+#lessonLevel,
+#practiceType,
+#practiceCategory {
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 15px;
+
+  border: 1px solid #d6e0d8;
+  border-radius: 13px;
+
+  background: white;
+  color: var(--thai-dark);
+
+  cursor: pointer;
+}
+
+/* =====================================================
+   LANGUAGE STATUS
+===================================================== */
+
+#phraseStatus,
+#dictionaryStatus,
+#alphabetStatus,
+#lessonsStatus,
+#practiceStatus,
+#languageStatus {
+  margin: 15px 0;
+
+  color: var(--thai-green);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#phraseStatus:empty,
+#dictionaryStatus:empty,
+#alphabetStatus:empty,
+#lessonsStatus:empty,
+#practiceStatus:empty,
+#languageStatus:empty {
+  display: none;
+}
+
+/* =====================================================
+   PHRASE AND DICTIONARY GRIDS
+===================================================== */
+
+.phrase-grid,
+.dictionary-grid,
+.dictionary-results,
+.home-results {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 15px;
+
+  margin: 20px 0;
+}
+
+.phrase-grid:empty,
+.dictionary-grid:empty,
+.dictionary-results:empty,
+.home-results:empty {
+  display: none;
+}
+
+/* =====================================================
+   PHRASE CARDS
+===================================================== */
+
+.phrase-card,
+.word-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+
+  min-width: 0;
+  padding: 21px;
+
+  border: 1px solid var(--thai-border);
+  border-radius: 18px;
+
+  background: #fffefa;
+
+  box-shadow:
+    0 5px 18px rgba(27, 80, 61, 0.04);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.phrase-card:hover,
+.word-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #b8d7c8;
+
+  box-shadow:
+    0 12px 25px rgba(46, 115, 94, 0.1);
+}
+
+.phrase-card strong,
+.word-card strong {
+  display: block;
+
+  color: var(--thai-dark);
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   THAI TEXT
+===================================================== */
+
+.thai,
+[lang="th"] {
+  font-family:
+    "Noto Sans Thai",
+    Tahoma,
+    system-ui,
+    sans-serif;
+
+  overflow-wrap: anywhere;
+}
+
+.phrase-card .thai,
+.word-card .thai,
+.lesson-phrase .thai {
+  display: block;
+
+  margin: 5px 0;
+
+  color: var(--thai-green);
+
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.phrase-card small,
+.word-card small {
+  display: block;
+
+  color: var(--thai-muted);
+
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   PRONUNCIATION BUTTONS
+===================================================== */
+
+.phrase-card .button-row,
+.word-card .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.phrase-card button,
+.word-card button {
+  min-height: 40px;
+
+  padding: 9px 16px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: var(--thai-mint);
+  color: var(--thai-green);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.phrase-card button:hover,
+.word-card button:hover {
+  background: #d6eadd;
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   ALPHABET GRID
+===================================================== */
+
+.alphabet-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(120px, 1fr));
+
+  gap: 13px;
+
+  margin: 20px 0;
+}
+
+/* =====================================================
+   ALPHABET CARDS
+===================================================== */
+
+.alphabet-card,
+.letter-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 145px;
+  min-width: 0;
+
+  padding: 18px 10px;
+
+  border: 1px solid #eddcda;
+  border-radius: 18px;
+
+  background: #fffaf7;
+
+  text-align: center;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.alphabet-card:hover,
+.letter-card:hover {
+  transform: translateY(-4px);
+
+  background: #fcebe8;
+
+  box-shadow:
+    0 10px 22px rgba(189, 124, 124, 0.12);
+}
+
+.alphabet-card strong,
+.letter-card strong {
+  color: var(--thai-green);
+
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.alphabet-card small,
+.letter-card small {
+  color: var(--thai-muted);
+
+  font-size: 0.76rem;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.alphabet-card button,
+.letter-card button {
+  margin-top: 6px;
+
+  padding: 8px 13px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: var(--thai-mint);
+  color: var(--thai-green);
+
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* =====================================================
+   LESSON GRID
+===================================================== */
+
+.lesson-grid,
+#lessonsContent {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+
+  margin: 20px 0;
+}
+
+/* =====================================================
+   LESSON CARDS
+===================================================== */
+
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 24px;
+
+  border: 1px solid var(--thai-border);
+  border-radius: 19px;
+
+  background: white;
+
+  box-shadow:
+    0 8px 25px rgba(27, 80, 61, 0.05);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 15px 30px rgba(27, 80, 61, 0.11);
+}
+
+.lesson-card h3 {
+  margin: 0;
+
+  color: var(--thai-dark);
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-size: 1.3rem;
+}
+
+.lesson-card p {
+  flex: 1;
+
+  margin: 0;
+
+  color: var(--thai-muted);
+  font-size: 0.9rem;
+}
+
+.lesson-card small {
+  color: var(--thai-muted);
+}
+
+.lesson-card button {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+/* =====================================================
+   ACTIVE LESSON
+===================================================== */
+
+.lesson-view,
+#lessonView {
+  margin-top: 25px;
+  padding: 25px;
+
+  border: 1px solid #d7e8dd;
+  border-radius: 20px;
+
+  background: var(--thai-mint);
+}
+
+.lesson-view h2,
+#lessonView h2 {
+  margin-top: 0;
+
+  color: var(--thai-dark);
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+}
+
+.lesson-view ul,
+#lessonView ul {
+  padding-left: 22px;
+}
+
+.lesson-view li,
+#lessonView li {
+  margin-bottom: 8px;
+}
+
+/* =====================================================
+   LESSON PHRASES
+===================================================== */
+
+.lesson-phrase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 19px;
+  margin: 13px 0;
+
+  border: 1px solid #e0e9df;
+  border-radius: 15px;
+
+  background: white;
+}
+
+.lesson-phrase strong {
+  color: var(--thai-dark);
+}
+
+.lesson-phrase small {
+  color: var(--thai-muted);
+}
+
+.lesson-phrase .button-row {
+  margin-top: 10px;
+}
+
+/* =====================================================
+   PRACTICE CARD
+===================================================== */
+
+.practice-card,
+#practiceContent {
+  max-width: 650px;
+
+  margin: 25px auto;
+  padding: 35px 25px;
+
+  border: 1px solid var(--thai-border);
+  border-radius: 22px;
+
+  background: white;
+
+  text-align: center;
+
+  box-shadow:
+    0 12px 35px rgba(27, 80, 61, 0.07);
+}
+
+.practice-card h3,
+#practiceEnglish {
+  margin: 0 0 18px;
+
+  color: var(--thai-dark);
+
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  font-size: 1.6rem;
+}
+
+.practice-card .thai,
+#practiceThai {
+  margin: 18px 0 25px;
+
+  color: var(--thai-green);
+
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.8;
+}
+
+#practicePronunciation {
+  color: var(--thai-muted);
+  font-size: 0.95rem;
+}
+
+/* =====================================================
+   PRACTICE CONTROLS
+===================================================== */
+
+.practice-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin: 20px 0;
+}
+
+.practice-controls button {
+  min-height: 44px;
+}
+
+/* =====================================================
+   PROGRESS INDICATORS
+===================================================== */
+
+.language-progress {
+  margin: 20px 0;
+  padding: 18px;
+
+  border: 1px solid #d7e8dd;
+  border-radius: 16px;
+
+  background: var(--thai-mint);
+}
+
+.language-progress-track {
+  width: 100%;
+  height: 9px;
+
+  margin-top: 12px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+  background: #d4e7db;
+}
+
+.language-progress-fill {
+  width: 0%;
+  height: 100%;
+
+  border-radius: inherit;
+  background: var(--thai-green);
+
+  transition: width 0.4s ease;
+}
+
+/* =====================================================
+   FAVORITE AND LEARNED STATES
+===================================================== */
+
+.phrase-card.favorite,
+.word-card.favorite {
+  border-color: var(--thai-gold);
+  background: #fffaf0;
+}
+
+.phrase-card.learned,
+.word-card.learned {
+  border-color: #9dcdb3;
+  background: #f0faf3;
+}
+
+.is-selected {
+  background: var(--thai-green) !important;
+  color: white !important;
+}
+
+/* =====================================================
+   EMPTY AND ERROR STATES
+===================================================== */
+
+.language-empty,
+.language-error {
+  padding: 25px;
+
+  border-radius: 16px;
+
+  background: #f7f8f2;
+  color: var(--thai-muted);
+
+  text-align: center;
+}
+
+.language-error {
+  background: #fff0ef;
+  color: #a3383b;
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+.phrase-card button:focus-visible,
+.word-card button:focus-visible,
+.alphabet-card button:focus-visible,
+.practice-controls button:focus-visible {
+  outline: 3px solid var(--thai-gold);
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   TABLETS
+===================================================== */
+
+@media (max-width: 900px) {
+  .lesson-grid,
+  #lessonsContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   PHONES
+===================================================== */
+
+@media (max-width: 650px) {
+
+  .phrase-grid,
+  .dictionary-grid,
+  .dictionary-results,
+  .home-results {
+    grid-template-columns: 1fr;
+  }
+
+  .phrase-card,
+  .word-card {
+    padding: 18px;
+  }
+
+  .phrase-card .thai,
+  .word-card .thai {
+    font-size: 1.5rem;
+  }
+
+  .alphabet-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .alphabet-card,
+  .letter-card {
+    min-height: 125px;
+    padding: 14px 7px;
+  }
+
+  .alphabet-card strong,
+  .letter-card strong {
+    font-size: 1.9rem;
+  }
+
+  .alphabet-card small,
+  .letter-card small {
+    font-size: 0.7rem;
+  }
+
+  .lesson-card {
+    padding: 20px;
+  }
+
+  .lesson-view,
+  #lessonView {
+    padding: 20px 16px;
+  }
+
+  .practice-card,
+  #practiceContent {
+    padding: 27px 18px;
+  }
+
+  .practice-card h3,
+  #practiceEnglish {
+    font-size: 1.4rem;
+  }
+
+  .practice-card .thai,
+  #practiceThai {
+    font-size: 1.9rem;
+  }
+
+  .practice-controls {
+    gap: 8px;
+  }
+
+  .practice-controls .btn {
+    padding: 10px 15px;
+    font-size: 0.8rem;
+  }
+}
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 360px) {
+
+  .alphabet-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .phrase-card .button-row {
+    gap: 7px;
+  }
+
+  .phrase-card button {
+    padding: 8px 12px;
+  }
+
+  .practice-card,
+  #practiceContent {
+    padding: 22px 14px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .phrase-card,
+  .word-card,
+  .alphabet-card,
+  .letter-card,
+  .lesson-card {
+    transition: none;
+  }
+
+}
