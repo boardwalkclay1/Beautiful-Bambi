@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176f65">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <title>Thai Lessons | Bambi in Thailand 🌺</title>
+
+  <meta
+    name="description"
+    content="Bambi's Thai Language Academy. Learn useful Thai phrases through guided lessons."
+  >
+
+  <!-- SOCIAL PREVIEW -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bambi in Thailand">
+  <meta property="og:title" content="Thai Lessons 🌺">
+
+  <meta
+    property="og:description"
+    content="Learn Thai step by step with Bambi's personal language academy."
+  >
+
+  <meta
+    property="og:url"
+    content="https://bambi-in-thailand.pages.dev/pages/lessons.html"
+  >
+
+  <meta
+    property="og:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thai Lessons 🌺">
+
+  <meta
+    name="twitter:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <!-- ICONS -->
+  <link rel="icon" href="/img/bambi-icon.jpg">
+  <link rel="apple-touch-icon" href="/img/bambi-icon.jpg">
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/language.css">
+
+  <style>
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+    }
+
+    .lesson-card {
+      padding: 22px;
+      background: white;
+      border: 1px solid #dce9df;
+      border-radius: 18px;
+    }
+
+    .lesson-card h3 {
+      color: #176f65;
+      margin-top: 0;
+    }
+
+    .lesson-view {
+      margin-top: 25px;
+      padding: 24px;
+      background: #e8f3ed;
+      border-radius: 20px;
+    }
+
+    .lesson-phrase {
+      padding: 18px;
+      margin: 12px 0;
+      background: white;
+      border-radius: 14px;
+    }
+
+    .lesson-phrase .thai {
+      font-size: 1.6rem;
+      color: #176f65;
+      margin: 10px 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="ambient" aria-hidden="true">
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <a href="/" class="brand">
+      🌺 Bambi <span>in Thailand</span>
+    </a>
+
+    <a href="/" class="btn btn-secondary">
+      ← Home
+    </a>
+
+  </header>
+
+  <main>
+
+    <!-- LESSONS -->
+    <section class="panel">
+
+      <div class="section-heading">
+
+        <span class="section-kicker">
+          THAI LANGUAGE ACADEMY
+        </span>
+
+        <h2>Learn Thai Step by Step 🎓</h2>
+
+        <p>
+          Choose a lesson, practice pronunciation,
+          and track what you've learned.
+        </p>
+
+      </div>
+
+      <label for="lessonSearch">
+        Search Lessons
+      </label>
+
+      <input
+        id="lessonSearch"
+        type="search"
+        placeholder="Greetings, food, transportation..."
+        autocomplete="off"
+      >
+
+      <label for="lessonLevel">
+        Difficulty
+      </label>
+
+      <select id="lessonLevel">
+        <option value="">All Levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="traveler">Traveler</option>
+        <option value="intermediate">Intermediate</option>
+      </select>
+
+      <p
+        id="lessonsStatus"
+        class="status-text"
+        role="status"
+      >
+        Loading Thai lessons...
+      </p>
+
+      <!-- POPULATED BY JAVASCRIPT -->
+      <div
+        id="lessonsContent"
+        class="lesson-grid"
+      ></div>
+
+      <!-- ACTIVE LESSON -->
+      <div
+        id="lessonView"
+        class="lesson-view"
+        hidden
+      ></div>
+
+    </section>
+
+    <!-- NAVIGATION -->
+    <section class="panel">
+
+      <div class="section-heading">
+        <h2>Keep Learning 🌺</h2>
+      </div>
+
+      <div class="button-row">
+
+        <a href="/pages/phrases.html" class="btn btn-secondary">
+          🗣️ Phrases
+        </a>
+
+        <a href="/pages/dictionary.html" class="btn btn-secondary">
+          📖 Dictionary
+        </a>
+
+        <a href="/pages/alphabet.html" class="btn btn-secondary">
+          🔤 Alphabet
+        </a>
+
+        <a href="/pages/practice.html" class="btn btn-secondary">
+          🎤 Practice
+        </a>
+
+        <a href="/" class="btn btn-primary">
+          🏠 Home
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🌺 Bambi in Thailand</p>
+    <small>Made with care, just for you.</small>
+  </footer>
+
+  <!-- PAGE JAVASCRIPT -->
+  <script
+    type="module"
+    src="/js/pages/lessons-page.js"
+  ></script>
+
+</body>
+</html>
