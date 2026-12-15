@@ -1,46 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
- 
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
   <meta name="theme-color" content="#176f65">
- 
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <title>Bambi in Thailand 🌺</title>
+
   <meta
     name="description"
-    content="Bambi in Thailand. A personalized 19-day travel companion for Krabi and Koh Lanta, featuring safety tools, navigation, Thai language lessons, a searchable dictionary, pronunciation practice, and an adventure journal."
+    content="Bambi's personal Thailand companion. Thai phrases, translation, currency, safety, and beautiful places in Krabi and Koh Lanta."
   >
- 
-  <meta name="application-name" content="Bambi in Thailand">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bambi">
- 
-  <title>Bambi in Thailand 🌺</title>
- 
-  <!-- PWA -->
+
+  <link
+    rel="canonical"
+    href="https://bambi-in-thailand.pages.dev/"
+  >
+
+  <!-- SOCIAL PREVIEW -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bambi in Thailand">
+  <meta property="og:title" content="Bambi in Thailand 🌺">
+
+  <meta
+    property="og:description"
+    content="Your personal Thailand travel companion, made with love."
+  >
+
+  <meta
+    property="og:url"
+    content="https://bambi-in-thailand.pages.dev/"
+  >
+
+  <meta
+    property="og:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <meta
+    property="og:image:alt"
+    content="Bambi in Thailand"
+  >
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bambi in Thailand 🌺">
+
+  <meta
+    name="twitter:image"
+    content="https://bambi-in-thailand.pages.dev/img/bambi-icon.jpg"
+  >
+
+  <!-- APP ICONS -->
   <link rel="manifest" href="/manifest.json">
- 
+  <link rel="icon" type="image/jpeg" href="/img/bambi-icon.jpg">
+  <link rel="apple-touch-icon" href="/img/bambi-icon.jpg">
+
   <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- 
+
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
     rel="stylesheet"
   >
- 
+
   <!-- STYLES -->
   <link rel="stylesheet" href="/css/style.css">
- 
-  <!-- MAIN APPLICATION -->
-  <script type="module" src="/js/app.js"></script>
- 
+  <link rel="stylesheet" href="/css/language.css">
+
+  <style>
+    .home-hero {
+      min-height: auto;
+      padding: 38px 7% 34px;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(2.6rem, 7vw, 4.5rem);
+    }
+
+    .home-hero p {
+      max-width: 480px;
+    }
+
+    .home-panel {
+      padding: 28px;
+    }
+
+    .home-panel .section-heading {
+      margin-bottom: 20px;
+    }
+
+    .home-panel label {
+      display: block;
+      margin: 15px 0 7px;
+    }
+
+    .home-panel input,
+    .home-panel select,
+    .home-panel textarea {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .home-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .home-results:empty {
+      display: none;
+    }
+
+    .home-results .phrase-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .home-results .thai {
+      font-size: 1.6rem;
+      line-height: 1.7;
+      color: #176f65;
+    }
+
+    .home-results .button-row {
+      margin-top: 10px;
+    }
+
+    .home-place-grid,
+    .home-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .home-place-card,
+    .home-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      min-height: 66px;
+      padding: 17px;
+
+      border: 1px solid #d7e8dd;
+      border-radius: 16px;
+
+      background: #e8f3ed;
+      color: #103e3a;
+
+      font-weight: 700;
+      text-decoration: none;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .home-place-card:hover,
+    .home-links a:hover {
+      background: #d8ede1;
+      transform: translateY(-2px);
+    }
+
+    .home-status {
+      min-height: 1.4em;
+      margin: 10px 0;
+      color: #176f65;
+      font-size: 0.85rem;
+    }
+
+    .home-status:empty {
+      display: none;
+    }
+
+    .home-panel .button-row {
+      margin: 18px 0;
+    }
+
+    .home-panel > .btn {
+      margin-top: 12px;
+    }
+
+    .home-panel .hint {
+      margin-top: 15px;
+    }
+
+    .home-clock {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 650px) {
+      .home-hero {
+        padding: 32px 22px;
+      }
+
+      .home-hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .home-panel {
+        padding: 23px 18px;
+      }
+
+      .home-results,
+      .home-place-grid,
+      .home-links {
+        grid-template-columns: 1fr;
+      }
+
+      .home-panel .button-row {
+        gap: 9px;
+      }
+
+      .home-panel .btn {
+        font-size: 0.82rem;
+        padding: 11px 16px;
+      }
+
+      .home-clock {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+
 </head>
- 
+
 <body>
- 
-  <!-- ANIMATED BACKGROUND -->
+
+  <!-- FLOATING FLOWERS -->
   <div class="ambient" aria-hidden="true">
     <span>✿</span>
     <span>❀</span>
@@ -49,188 +244,476 @@
     <span>✿</span>
     <span>❀</span>
   </div>
- 
+
   <!-- HEADER -->
-  <header class="topbar" id="appHeader">
- 
-    <a href="#home" class="brand">
+  <header class="topbar">
+
+    <a href="/" class="brand">
       🌺 Bambi <span>in Thailand</span>
     </a>
- 
+
     <div class="header-right">
       <span class="live-dot"></span>
-      <span id="clock">Thailand Time</span>
+
+      <span id="clock" class="home-clock">
+        Thailand Time
+      </span>
     </div>
- 
+
   </header>
- 
-  <!-- MAIN APP -->
+
   <main id="home">
- 
-    <!-- HERO -->
-    <section class="hero" id="hero">
- 
+
+    <!-- WELCOME -->
+    <section class="hero home-hero">
+
       <div class="hero-glow"></div>
- 
+
       <div class="hero-content">
- 
+
         <div class="hero-badge">
-          ✧ A JOURNEY MADE JUST FOR YOU ✧
+          YOUR THAILAND COMPANION
         </div>
- 
-        <div class="eyebrow">
-          19 BEAUTIFUL DAYS · DECEMBER 13–31, 2026
-        </div>
- 
+
         <h1>
-          Go where your<br>
-          heart <em>blooms.</em>
+          Sawatdee,<br>
+          <em>Bambi! 🌺</em>
         </h1>
- 
+
         <p>
-          From the magic of Krabi to the golden sunsets
-          of Koh Lanta. This little corner of Thailand
-          is yours to discover, Bambi.
+          Your language tools, directions, prices,
+          and safety essentials. All right here.
         </p>
- 
+
         <div class="hero-actions">
- 
-          <a href="#explore" class="btn btn-light">
-            Explore Your Adventure ↗
+
+          <a href="#language" class="btn btn-light">
+            🗣️ Speak Thai
           </a>
- 
-          <a href="#safe" class="btn btn-outline">
-            Your Safe Space ♡
+
+          <a href="#places" class="btn btn-outline">
+            🌴 Find Places
           </a>
- 
+
         </div>
- 
-        <div class="trip-progress">
- 
-          <div class="progress-top">
-            <span id="tripStatus">Your adventure awaits 🌺</span>
-            <span id="tripDay">19 Days</span>
-          </div>
- 
-          <div class="progress-track">
-            <div id="progressFill"></div>
-          </div>
- 
-        </div>
- 
+
       </div>
- 
-      <div class="hero-decoration" aria-hidden="true">
+
+      <div
+        class="hero-decoration"
+        aria-hidden="true"
+      >
         ✿
       </div>
- 
-      <div class="hero-bottom">
-        <span>🇹🇭 THAILAND</span>
-        <span>KRABI → KOH LANTA</span>
-        <span>✧ MADE WITH LOVE</span>
-      </div>
- 
+
     </section>
- 
-    <!-- JS-POPULATED FEATURES -->
- 
-    <section
-      id="essentials"
-      class="panel reveal"
-      aria-label="Travel Essentials"
-    ></section>
- 
-    <section
-      id="settings"
-      class="panel reveal"
-      aria-label="Travel Settings"
-    ></section>
- 
-    <section
-      id="explore"
-      class="panel reveal"
-      aria-label="Explore Thailand"
-    ></section>
- 
-    <section
-      id="safe"
-      class="panel safe-panel reveal"
-      aria-label="Bambi's Safe Space"
-    ></section>
- 
-    <!-- THAI LANGUAGE ACADEMY -->
- 
-    <section
-      id="phrases"
-      class="panel reveal"
-      aria-label="Thai Phrases"
-    ></section>
- 
-    <section
-      id="dictionary"
-      class="panel reveal"
-      aria-label="Thai Dictionary"
-    ></section>
- 
-    <section
-      id="alphabet"
-      class="panel reveal"
-      aria-label="Thai Alphabet"
-    ></section>
- 
-    <section
-      id="lessons"
-      class="panel reveal"
-      aria-label="Thai Language Lessons"
-    ></section>
- 
-    <section
-      id="practice"
-      class="panel reveal"
-      aria-label="Thai Pronunciation Practice"
-    ></section>
- 
-    <!-- ADDITIONAL FEATURES -->
- 
-    <section
-      id="money"
-      class="panel reveal"
-      aria-label="Currency Converter"
-    ></section>
- 
-    <section
-      id="journal"
-      class="panel reveal"
-      aria-label="Adventure Journal"
-    ></section>
- 
-    <section
-      id="love-note"
-      class="love-note reveal"
-      aria-label="Personal Message"
-    ></section>
- 
+
+    <!-- PHRASES AND DICTIONARY -->
+    <section id="language" class="panel home-panel">
+
+      <div class="section-heading">
+        <span class="section-kicker">
+          YOUR POCKET PHRASEBOOK
+        </span>
+
+        <h2>What do you need to say? 🗣️</h2>
+
+        <p>
+          Search English or Thai, or choose
+          a phrase from the dropdown.
+        </p>
+      </div>
+
+      <label for="phraseSearch">
+        Search phrases and dictionary
+      </label>
+
+      <input
+        id="phraseSearch"
+        type="search"
+        placeholder="Bathroom, food, taxi, help..."
+        autocomplete="off"
+      >
+
+      <label for="quickPhrase">
+        Essential Phrases
+      </label>
+
+      <select id="quickPhrase">
+        <option value="">
+          Choose a phrase...
+        </option>
+      </select>
+
+      <div
+        id="phraseResults"
+        class="home-results"
+        aria-live="polite"
+      ></div>
+
+      <p
+        id="languageStatus"
+        class="home-status"
+        role="status"
+      ></p>
+
+      <div class="button-row">
+
+        <a
+          href="/pages/phrases.html"
+          class="btn btn-secondary"
+        >
+          Full Phrasebook →
+        </a>
+
+        <a
+          href="/pages/dictionary.html"
+          class="btn btn-secondary"
+        >
+          Dictionary →
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- TRANSLATOR -->
+    <section id="translator" class="panel home-panel">
+
+      <div class="section-heading">
+        <span class="section-kicker">
+          COMMUNICATE WITH CONFIDENCE
+        </span>
+
+        <h2>English ↔ Thai 🌺</h2>
+
+        <p>
+          Type what you want to say and translate it.
+        </p>
+      </div>
+
+      <label for="translateDirection">
+        Translation Direction
+      </label>
+
+      <select id="translateDirection">
+        <option value="en-th">
+          English to Thai
+        </option>
+
+        <option value="th-en">
+          Thai to English
+        </option>
+      </select>
+
+      <label for="translateInput">
+        Your Message
+      </label>
+
+      <textarea
+        id="translateInput"
+        rows="3"
+        placeholder="Type what you want to say..."
+      ></textarea>
+
+      <div class="button-row">
+
+        <button
+          id="translateButton"
+          type="button"
+          class="btn btn-primary"
+        >
+          🌐 Translate
+        </button>
+
+        <button
+          id="listenInput"
+          type="button"
+          class="btn btn-secondary"
+        >
+          🔊 Listen
+        </button>
+
+        <button
+          id="swapLanguages"
+          type="button"
+          class="btn btn-secondary"
+        >
+          ⇄ Switch
+        </button>
+
+      </div>
+
+      <p
+        id="translateStatus"
+        class="home-status"
+        role="status"
+      ></p>
+
+      <p class="hint">
+        Translation opens Google Translate with
+        your text ready. Use its conversation mode
+        for live two-way translation.
+      </p>
+
+    </section>
+
+    <!-- CURRENCY -->
+    <section id="money" class="panel home-panel">
+
+      <div class="section-heading">
+        <span class="section-kicker">
+          SHOP SMART
+        </span>
+
+        <h2>Know What You're Paying 💰</h2>
+
+        <p>
+          Quickly understand prices in US dollars.
+        </p>
+      </div>
+
+      <label for="baht">
+        Price in Thai Baht
+      </label>
+
+      <input
+        id="baht"
+        type="number"
+        min="0"
+        step="0.01"
+        value="1000"
+      >
+
+      <label for="rate">
+        Baht per US Dollar
+      </label>
+
+      <input
+        id="rate"
+        type="number"
+        min="0.01"
+        step="0.01"
+        placeholder="Enter current exchange rate"
+      >
+
+      <div
+        id="converted"
+        class="currency-result"
+        aria-live="polite"
+      ></div>
+
+      <p class="hint">
+        Confirm prices before paying. Check the
+        exchange rate and ask for a receipt.
+      </p>
+
+      <a
+        href="/pages/safety.html"
+        class="btn btn-secondary"
+      >
+        🛡️ Scam &amp; Safety Tips →
+      </a>
+
+    </section>
+
+    <!-- PLACES -->
+    <section id="places" class="panel home-panel">
+
+      <div class="section-heading">
+        <span class="section-kicker">
+          DISCOVER THAILAND
+        </span>
+
+        <h2>Find Something Beautiful 🌴</h2>
+
+        <p>
+          Spas, nail salons, restaurants,
+          sightseeing, shopping, and more.
+        </p>
+      </div>
+
+      <label for="destination">
+        Where are you exploring?
+      </label>
+
+      <select id="destination">
+        <option value="Krabi">Krabi</option>
+        <option value="Koh Lanta">Koh Lanta</option>
+      </select>
+
+      <div
+        id="placeCategories"
+        class="home-place-grid"
+      ></div>
+
+      <a
+        href="/pages/explore.html"
+        class="btn btn-secondary"
+      >
+        Explore More →
+      </a>
+
+    </section>
+
+    <!-- SAFETY -->
+    <section id="safe" class="panel safe-panel home-panel">
+
+      <div class="section-heading">
+        <span class="section-kicker">
+          YOUR SAFE SPACE
+        </span>
+
+        <h2>Need Help? ♡</h2>
+
+        <p>
+          Important assistance when you need it.
+        </p>
+      </div>
+
+      <div class="button-row">
+
+        <a
+          href="tel:1155"
+          class="btn btn-primary"
+        >
+          👮 Tourist Police 1155
+        </a>
+
+        <a
+          href="tel:1669"
+          class="btn btn-secondary"
+        >
+          🚑 Medical Emergency
+        </a>
+
+        <button
+          id="shareLocation"
+          type="button"
+          class="btn btn-secondary"
+        >
+          📍 Share My Location
+        </button>
+
+      </div>
+
+      <p
+        id="locationStatus"
+        class="home-status"
+        role="status"
+      ></p>
+
+      <a
+        href="/pages/safety.html"
+        class="btn btn-secondary"
+      >
+        All Safety Tools →
+      </a>
+
+    </section>
+
+    <!-- PAGE LINKS -->
+    <section id="toolkit" class="panel home-panel">
+
+      <div class="section-heading">
+        <span class="section-kicker">
+          YOUR TRAVEL TOOLKIT
+        </span>
+
+        <h2>Explore More 🌺</h2>
+      </div>
+
+      <div class="home-links">
+
+        <a href="/pages/phrases.html">
+          🗣️ Thai Phrases →
+        </a>
+
+        <a href="/pages/dictionary.html">
+          📖 Dictionary →
+        </a>
+
+        <a href="/pages/alphabet.html">
+          🔤 Thai Alphabet →
+        </a>
+
+        <a href="/pages/lessons.html">
+          🎓 Thai Lessons →
+        </a>
+
+        <a href="/pages/practice.html">
+          🎤 Practice →
+        </a>
+
+        <a href="/pages/explore.html">
+          🏝️ Explore Thailand →
+        </a>
+
+        <a href="/pages/safety.html">
+          🛡️ Travel Safety →
+        </a>
+
+        <a href="/pages/journal.html">
+          📔 Travel Journal →
+        </a>
+
+      </div>
+
+    </section>
+
   </main>
- 
-  <!-- JS-POPULATED NAVIGATION -->
+
+  <!-- MOBILE NAVIGATION -->
   <nav
-    id="bottomNav"
     class="bottom-nav"
     aria-label="Main Navigation"
-  ></nav>
- 
+  >
+
+    <a href="#home">
+      <span>⌂</span>
+      <small>Home</small>
+    </a>
+
+    <a href="#language">
+      <span>🗣️</span>
+      <small>Thai</small>
+    </a>
+
+    <a href="#translator">
+      <span>🌐</span>
+      <small>Translate</small>
+    </a>
+
+    <a href="#places">
+      <span>🏝️</span>
+      <small>Places</small>
+    </a>
+
+    <a href="#safe">
+      <span>♡</span>
+      <small>Safety</small>
+    </a>
+
+  </nav>
+
   <!-- FOOTER -->
   <footer>
     <p>🌺 Bambi in Thailand</p>
     <small>Made with care, just for you.</small>
   </footer>
- 
+
   <!-- NOTIFICATIONS -->
   <div
     id="toast"
     role="status"
     aria-live="polite"
   ></div>
- 
+
+  <!-- HOMEPAGE JAVASCRIPT ONLY -->
+  <script
+    type="module"
+    src="/js/home.js"
+  ></script>
+
 </body>
 </html>
