@@ -1,90 +1,285 @@
 "use strict";
 
+// ==========================================
+// BAMBI IN THAILAND
+// MAIN APPLICATION
+// ==========================================
+
+// TRIP
 import { TRIP } from "./data/trip.js";
-import { settings, saveSettings } from "./modules/settings.js";
-import { updateClock } from "./modules/clock.js";
-import { updateTripProgress } from "./modules/progress.js";
-import { renderPhrases } from "./modules/phrases.js";
-import { initCurrency } from "./modules/currency.js";
-import { initJournal } from "./modules/journal.js";
-import { initRevealAnimations } from "./modules/reveal.js";
-import { handleAction } from "./modules/actions.js";
-import { openMap } from "./modules/maps.js";
 
-const $ = selector => document.querySelector(selector);
-const $$ = selector => document.querySelectorAll(selector);
+// SETTINGS
+import {
+  settings,
+  saveSettings
+} from "./modules/settings.js";
 
-function initApp() {
+// CLOCK
+import {
+  updateClock
+} from "./modules/clock.js";
 
-  $("#city").value = settings.city;
-  $("#maps").value = settings.maps;
-  $("#hotel").value = settings.hotel;
-  $("#contact").value = settings.contact;
+// TRIP PROGRESS
+import {
+  updateTripProgress
+} from "./modules/progress.js";
 
-  updateClock();
-  setInterval(updateClock, 60000);
+// DESTINATIONS
+import {
+  renderPlaces,
+  switchDestination
+} from "./modules/destinations.js";
 
-  updateTripProgress();
-  setInterval(updateTripProgress, 60000);
+// TRAVEL PHRASES
+import {
+  renderPhrases
+} from "./modules/phrases.js";
+
+// CURRENCY
+import {
+  initCurrency
+} from "./modules/currency.js";
+
+// JOURNAL
+import {
+  initJournal
+} from "./modules/journal.js";
+
+// ANIMATIONS
+import {
+  initRevealAnimations
+} from "./modules/reveal.js";
+
+// QUICK ACTIONS
+import {
+  handleAction
+} from "./modules/actions.js";
+
+// MAPS
+import {
+  openMap
+} from "./modules/maps.js";
+
+// ==========================================
+// THAI LANGUAGE ACADEMY
+// ==========================================
+
+import {
+  initializeLanguageAcademy,
+  getEssentialPhrases,
+  getAllPhrases,
+  searchPhrases,
+  getAllWords,
+  searchDictionary,
+  getConsonants,
+  getVowels,
+  getLessons,
+  getLessonPhrases,
+  startPractice,
+  getCurrentCard,
+  nextCard,
+  speakThai,
+  englishToThai
+} from "./language/index.js";
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+const $ = selector =>
+  document.querySelector(selector);
+
+const $$ = selector =>
+  document.querySelectorAll(selector);
+
+function exists(selector) {
+  return Boolean($(selector));
+}
+
+// ==========================================
+// SETTINGS
+// ==========================================
+
+function initializeSettings() {
+
+  if ($("#city")) {
+    $("#city").value = settings.city;
+  }
+
+  if ($("#maps")) {
+    $("#maps").value = settings.maps;
+  }
+
+  if ($("#hotel")) {
+    $("#hotel").value = settings.hotel;
+  }
+
+  if ($("#contact")) {
+    $("#contact").value = settings.contact;
+  }
+
+  if ($("#saveSettings")) {
+    $("#saveSettings").addEventListener(
+      "click",
+      saveSettings
+    );
+  }
+
+  if ($("#city")) {
+    $("#city").addEventListener(
+      "change",
+      event => {
+        switchDestination(event.target.value);
+      }
+    );
+  }
+
+  if ($("#maps")) {
+    $("#maps").addEventListener(
+      "change",
+      event => {
+
+        settings.maps = event.target.value;
+
+        localStorage.setItem(
+          "bambi-settings",
+          JSON.stringify(settings)
+        );
+
+      }
+    );
+  }
+
+}
+
+// ==========================================
+// QUICK ACTION BUTTONS
+// ==========================================
+
+function initializeActions() {
 
   $$("[data-action]").forEach(button => {
-    button.addEventListener("click", () => {
-      handleAction(button.dataset.action);
-    });
+
+    button.addEventListener(
+      "click",
+      () => {
+        handleAction(button.dataset.action);
+      }
+    );
+
   });
+
+}
+
+// ==========================================
+// DESTINATION BUTTONS
+// ==========================================
+
+function initializeDestinations() {
 
   $$("[data-city]").forEach(button => {
-    button.addEventListener("click", () => {
-      switchDestination(button.dataset.city);
-    });
-  });
 
-  $("#city").addEventListener("change", event => {
-    switchDestination(event.target.value);
-  });
-
-  $("#maps").addEventListener("change", event => {
-    settings.maps = event.target.value;
-    localStorage.setItem(
-      "bambi-settings",
-      JSON.stringify(settings)
+    button.addEventListener(
+      "click",
+      () => {
+        switchDestination(button.dataset.city);
+      }
     );
+
   });
 
-  $("#saveSettings").addEventListener(
-    "click",
-    saveSettings
-  );
+  if ($("#places")) {
+    renderPlaces();
+  }
 
-  $("#transfer").addEventListener(
-    "click",
-    () => {
-      openMap(
-        "Koh Lanta, Krabi, Thailand",
-        "directions"
-      );
-    }
-  );
+  if ($("#transfer")) {
+
+    $("#transfer").addEventListener(
+      "click",
+      () => {
+
+        openMap(
+          "Koh Lanta, Krabi, Thailand",
+          "directions"
+        );
+
+      }
+    );
+
+  }
+
+}
+
+// ==========================================
+// TRANSLATOR
+// ==========================================
+
+function initializeTranslator() {
+
+  if (!$("#openTranslate")) return;
 
   $("#openTranslate").addEventListener(
     "click",
     () => {
-      window.open(
-        "https://translate.google.com/?sl=en&tl=th&op=translate",
-        "_blank",
-        "noopener,noreferrer"
-      );
+      englishToThai("");
     }
   );
 
-  renderPlaces();
-  renderPhrases();
-  initCurrency();
-  initJournal();
-  initRevealAnimations();
 }
 
-document.addEventListener(
-  "DOMContentLoaded",
-  initApp
-);
+// ==========================================
+// PHRASE ACADEMY
+// ==========================================
+
+function renderLanguagePhrases() {
+
+  const container = $("#phraseList");
+
+  if (!container) return;
+
+  const phrases = getEssentialPhrases();
+
+  container.replaceChildren();
+
+  phrases.slice(0, 20).forEach(phrase => {
+
+    const card = document.createElement("div");
+
+    card.className = "phrase-card";
+
+    const english = document.createElement("strong");
+    english.textContent = phrase.english;
+
+    const thai = document.createElement("div");
+    thai.className = "thai";
+    thai.lang = "th";
+    thai.textContent = phrase.thai;
+
+    const pronunciation = document.createElement("small");
+    pronunciation.textContent = phrase.pronunciation;
+
+    const listen = document.createElement("button");
+    listen.type = "button";
+    listen.textContent = "🔊 Listen";
+    listen.className = "btn btn-secondary";
+
+    listen.addEventListener("click", () => {
+      speakThai(phrase.thai);
+    });
+
+    card.append(
+      english,
+      thai,
+      pronunciation,
+      listen
+    );
+
+    container.append(card);
+
+  });
+
+}
+
+// ==========================================
+// DICTIONARY
+// ==
